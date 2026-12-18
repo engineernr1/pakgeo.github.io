@@ -12,7 +12,7 @@ hosted on GitHub Pages.
 | Path | What it is |
 |---|---|
 | `index.html` | The home page: intro, Books, Research, Articles, Gallery, About & Contact |
-| `book1.html` | The online reader for books and articles: `book1.html?pdf_type=<type>&file=<pdf name>` |
+| `book1.html` | The online reader for books and articles: `book1.html?pdf_type=<type>&file=<pdf name>`. Opens only files that `index.html` links to |
 | `404.html` | Shown by GitHub Pages for any missing URL |
 | `assets/styles.css` | All styles. Colours and fonts are set at the top in `:root` |
 | `assets/script.js` | Mobile menu, scroll effects and the full-size image viewer |
@@ -26,24 +26,21 @@ hosted on GitHub Pages.
 ## Adding a book
 
 1. Put the PDF in `assets/books/urdu/` and the cover image in `assets/images/`.
-2. In `book1.html`, add the PDF under `urdu_book` in the `CATALOG` list (the reader
-   refuses files that aren't listed):
-   ```js
-   'book4_name.pdf': {"title": "English title", "urdu": "اردو عنوان"},
-   ```
-3. In `index.html`, copy one `<article class="book">` block inside `.book-grid` and
+2. In `index.html`, copy one `<article class="book">` block inside `.book-grid` and
    change the cover, titles, description and link
    (`book1.html?pdf_type=urdu_book&file=book4_name.pdf`).
+
+Titles are written only in `index.html`. The reader (`book1.html`) opens a file
+only if `index.html` links to it, and reads the titles from that link's card.
 
 Books are read online only; the site has no download buttons by choice.
 
 ## Adding an article
 
 1. Put the PDF in `assets/articles/urdu/`.
-2. Add it under `urdu_article` in the `CATALOG` list in `book1.html`.
-3. In `index.html`, find the right topic box in the Articles section and copy one
+2. In `index.html`, find the right topic box in the Articles section and copy one
    `<li>` in its `.article-list`. Change the file name, the Urdu title and the
-   English translation.
+   English translation. The reader and the map pick up the titles from there.
 
 ## Adding a research paper
 

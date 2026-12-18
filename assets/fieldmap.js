@@ -1,7 +1,8 @@
 // Field-areas map in the Research section.
 // Leaflet and the map tiles load only when the map scrolls into view.
 // To add a place: copy an entry in PLACES. `works` link to a paper on this page
-// (#id from index.html) or to an Urdu article in the reader.
+// (#id from index.html) or to an Urdu article in the reader. Urdu article entries
+// have no label: their title is read from the article list on the page.
 (() => {
   const PLACES = [
     {
@@ -44,7 +45,7 @@
         { label: 'Industrial chemicals from Koga nepheline syenite (2012)', href: '#koga-chemicals-2012' },
         { label: 'Use of nepheline syenite from NWFP (1992)', href: '#nepheline-note-1992' },
         { label: 'Rock beneficiation, Bonair (2013)', href: '#bonair-2013' },
-        { label: 'نیفلین سائنائیٹ: ایک حیرت انگیز صنعتی چٹان', href: 'book1.html?pdf_type=urdu_article&file=nepheline.pdf', urdu: true },
+        { href: 'book1.html?pdf_type=urdu_article&file=nepheline.pdf', urdu: true },
       ],
     },
     {
@@ -66,16 +67,16 @@
       name: 'Muzaffarabad, Azad Kashmir', lat: 34.37, lng: 73.47, kind: 'paper',
       works: [
         { label: 'Muzaffarabad after the 2005 earthquake (2008)', href: '#muzaffarabad-2008' },
-        { label: 'زلزلہء کشمیروسرحد', href: 'book1.html?pdf_type=urdu_article&file=kashmirosarhad.pdf', urdu: true },
+        { href: 'book1.html?pdf_type=urdu_article&file=kashmirosarhad.pdf', urdu: true },
       ],
     },
     {
       name: 'Ziarat Valley, Balochistan', lat: 30.38, lng: 67.73, kind: 'article',
-      works: [{ label: 'زلزلہ وادئ زیارت 2008ء', href: 'book1.html?pdf_type=urdu_article&file=ziarateq.pdf', urdu: true }],
+      works: [{ href: 'book1.html?pdf_type=urdu_article&file=ziarateq.pdf', urdu: true }],
     },
     {
       name: 'Makran coast', lat: 25.27, lng: 63.48, kind: 'article',
-      works: [{ label: 'سونامی کا خطرہ ۔۔۔پاکستان کی دہلیز پر', href: 'book1.html?pdf_type=urdu_article&file=paktsunami.pdf', urdu: true }],
+      works: [{ href: 'book1.html?pdf_type=urdu_article&file=paktsunami.pdf', urdu: true }],
     },
   ];
 
@@ -117,8 +118,17 @@
       attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
     }).addTo(map);
 
+    // Urdu article titles are written once, in the Articles section of index.html.
+    const urduTitle = (href) => {
+      const file = new URLSearchParams(href.split('?')[1]).get('file');
+      for (const a of document.querySelectorAll('.article-list a')) {
+        if (new URL(a.href).searchParams.get('file') === file) return a.querySelector('.article-ur').textContent;
+      }
+      return file;
+    };
+
     const markers = PLACES.map(p => {
-      const items = p.works.map(w =>
+      const items = p.works.map(w => (w.urdu ? { ...w, label: urduTitle(w.href) } : w)).map(w =>
         `<li><a href="${w.href}"${w.urdu ? ' class="urdu-link" lang="ur" dir="rtl"' : ''}>${escapeHtml(w.label)}</a></li>`).join('');
       return L.circleMarker([p.lat, p.lng], {
         radius: 9,
