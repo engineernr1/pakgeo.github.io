@@ -453,6 +453,28 @@ button { font: inherit; color: inherit; }
   padding-top: 1.1rem;
 }
 
+/* Line up each part of the book cards (meta line, English title, Urdu title,
+   description, buttons) across a row of cards, even when one card's text wraps.
+   Each card has 6 rows: the cover, then the 5 parts of .book-body. */
+@media (min-width: 561px) {
+  @supports (grid-template-rows: subgrid) {
+    .book {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .book-body {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .book-meta { align-self: end; }
+    .book-actions { align-self: start; margin-top: 0; }
+  }
+}
+
 /* Coming-soon book */
 .book-soon { border-style: dashed; }
 .placeholder-cover {
