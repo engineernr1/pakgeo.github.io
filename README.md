@@ -51,14 +51,20 @@ Research papers are linked to where they're published (mostly the University of
 the Punjab's website), not stored here, to save space.
 
 1. In `index.html`, in the Research section, copy one `<li class="paper">` under
-   *Journal papers* (or *Abstracts & other work*). Keep the list newest first, and
-   give it a unique `id`, such as `salt-range-2011`.
+   *Journal papers* (or *Conference papers & abstracts*). Keep the list newest
+   first, and give it a unique `id`, such as `salt-range-2011`. The newest 6 (or 5)
+   are always shown. Older ones sit inside the `<details class="more-papers">`
+   block below them, so if the new paper pushes one past that limit, move the
+   oldest visible item into it and update its "Show N older" label.
 2. Add the paper to the `"@graph"` list in the `application/ld+json` block at
    the top of `index.html`. This helps search engines.
 3. If it covers a new area, add a pin to `PLACES` in `assets/fieldmap.js`, linking
-   to `#<id>`. Find coordinates by right-clicking the place on Google Maps.
+   to `#<id>`. Links to items in a collapsed list open that list automatically.
 4. If the total changes, update the counts: the number badge next to the list
    heading and the "Research papers" figure in the intro.
+
+Newspaper, magazine and other writing that isn't online goes in the
+*Other writing* list at the end of the Articles section.
 
 ## Adding a video
 

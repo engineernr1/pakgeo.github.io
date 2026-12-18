@@ -20,21 +20,46 @@
       ],
     },
     {
-      name: 'Karoli area, Central Salt Range', lat: 32.66, lng: 72.75, kind: 'paper',
+      name: 'Karuli area, Central Salt Range', lat: 32.66, lng: 72.75, kind: 'paper',
       works: [
         { label: 'Sakesar Limestone microfacies (2010)', href: '#sakesar-2010' },
-        { label: 'Salt tectonics of the Karoli area (2010)', href: '#salt-tectonics-2010' },
+        { label: 'Salt tectonics of the Karuli area (2010)', href: '#salt-tectonics-2010' },
+      ],
+    },
+    {
+      name: 'District Khushab, Central Salt Range', lat: 32.52, lng: 72.20, kind: 'paper',
+      works: [{ label: 'Footprints of Middle Jurassic dinosaurs (2015)', href: '#dinosaur-tracks-2015' }],
+    },
+    {
+      name: 'Shahbaz Garh Syncline, Southern Kohat Plateau', lat: 33.05, lng: 71.05, kind: 'paper',
+      works: [
+        { label: 'Nagri Formation paleocurrents (2010)', href: '#kohat-paleocurrent-2010' },
+        { label: 'Paleocurrents along the Shahbaz Garh Syncline (2005)', href: '#shahbazgarh-paleocurrent-2005' },
+        { label: 'Geology and structure of the Shahbaz Garh Syncline (2005)', href: '#shahbazgarh-geology-2005' },
+      ],
+    },
+    {
+      name: 'Koga, Buner (nepheline syenite)', lat: 34.43, lng: 72.53, kind: 'paper',
+      works: [
+        { label: 'Industrial chemicals from Koga nepheline syenite (2012)', href: '#koga-chemicals-2012' },
+        { label: 'Use of nepheline syenite from NWFP (1992)', href: '#nepheline-note-1992' },
+        { label: 'Rock beneficiation, Bonair (2013)', href: '#bonair-2013' },
+        { label: 'نیفلین سائنائیٹ: ایک حیرت انگیز صنعتی چٹان', href: 'book1.html?pdf_type=urdu_article&file=nepheline.pdf', urdu: true },
       ],
     },
     {
       name: 'Khidirzai Nala, District Zhob', lat: 31.33, lng: 69.68, kind: 'paper',
-      works: [{ label: 'Loralai Formation sedimentology (2010)', href: '#loralai-2010' }],
+      works: [
+        { label: 'Loralai Formation sedimentology (2010)', href: '#loralai-2010' },
+        { label: 'Loralai Formation microfacies (2012 abstract)', href: '#loralai-abstract-2012' },
+      ],
     },
     {
-      name: 'Pishin Basin, Balochistan', lat: 30.85, lng: 67.55, kind: 'paper',
+      name: 'Pishin Basin, near Muslim Bagh', lat: 30.85, lng: 68.0, kind: 'paper',
       works: [
         { label: 'Multanai area petrography and biostratigraphy (2010)', href: '#multanai-2010' },
-        { label: 'Nisai Formation sedimentology (2008)', href: '#nisai-2008' },
+        { label: 'Nisai Formation microfacies and diagenesis (2008)', href: '#nisai-2008' },
+        { label: 'Nisai Formation sedimentology (2008 abstract)', href: '#nisai-igc-2008' },
       ],
     },
     {

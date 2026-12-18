@@ -71,6 +71,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
   }
 
+  // ----- Links to items inside collapsed lists -----
+  // Older papers sit in closed <details>. When a link (for example a map pin) or the
+  // address bar points at one of them, open its list first so the item can be seen.
+  const revealTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    let opened = false;
+    for (let d = el.closest('details'); d; d = d.parentElement?.closest('details')) {
+      if (!d.open) { d.open = true; opened = true; }
+    }
+    if (opened) requestAnimationFrame(() => el.scrollIntoView({ block: 'center' }));
+  };
+  window.addEventListener('hashchange', revealTarget);
+  revealTarget();
+
   // ----- Video lectures -----
   // Shows a thumbnail until someone presses play, then swaps in the YouTube player
   // (privacy-enhanced youtube-nocookie.com). Choosing a lecture from the list plays it.
