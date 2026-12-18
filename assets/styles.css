@@ -470,7 +470,7 @@ button { font: inherit; color: inherit; }
       grid-template-rows: subgrid;
       row-gap: 0;
     }
-    .book-meta { align-self: end; }
+    .book-meta { align-self: start; }
     .book-actions { align-self: start; margin-top: 0; }
   }
 }
