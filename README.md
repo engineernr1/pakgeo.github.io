@@ -62,7 +62,7 @@ the Punjab's website), not stored here, to save space.
 
 ## Adding a video
 
-The *Video lectures* block, at the end of the Books section in `index.html`, lists
+The *Video lectures* block, under the field-areas map in `index.html`, lists
 videos from the YouTube channel (https://www.youtube.com/@geologyofpakistan8600).
 To add one, copy a `<li>` in `.video-list` and change `data-video` to the video's
 ID (the part after `watch?v=` in its link), along with the title. Nothing is
