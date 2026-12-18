@@ -51,6 +51,14 @@ example of the markup. Put images in `assets/gallery/`, along with a smaller
 thumbnail of each (about 600 px wide), then replace the `.empty-state` box with
 the example. Clicking a thumbnail opens the full image.
 
+## After changing the CSS or JavaScript
+
+The pages load `assets/styles.css?v=…` and `assets/script.js?v=…`. Browsers keep
+these files for a while, so after editing either one, change the `v=` number to
+today's date (for example `v=20270105`) in `index.html`, `book1.html` and
+`404.html`. Visitors then get the new file straight away instead of a stale
+copy that scrambles the layout.
+
 ## Preview locally
 
 ```sh
