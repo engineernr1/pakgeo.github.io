@@ -80,8 +80,12 @@
     },
   ];
 
+  // Pinned Leaflet 1.9.4 with integrity hashes: the browser refuses the files if
+  // the copies on unpkg.com are ever changed.
   const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
   const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  const LEAFLET_CSS_SRI = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H';
+  const LEAFLET_JS_SRI = 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH';
 
   const el = document.getElementById('fieldmap');
   if (!el) return;
@@ -102,8 +106,8 @@
   async function init() {
     try {
       await Promise.all([
-        load('link', { rel: 'stylesheet', href: LEAFLET_CSS }),
-        load('script', { src: LEAFLET_JS }),
+        load('link', { rel: 'stylesheet', href: LEAFLET_CSS, integrity: LEAFLET_CSS_SRI }),
+        load('script', { src: LEAFLET_JS, integrity: LEAFLET_JS_SRI }),
       ]);
     } catch {
       el.innerHTML = '<p class="fieldmap-fallback">The map could not be loaded. The field areas are named in each paper above.</p>';
