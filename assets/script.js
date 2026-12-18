@@ -71,6 +71,37 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
   }
 
+  // ----- Video lectures -----
+  // Shows a thumbnail until someone presses play, then swaps in the YouTube player
+  // (privacy-enhanced youtube-nocookie.com). Choosing a lecture from the list plays it.
+  const player = document.getElementById('video-player');
+  if (player) {
+    const caption = document.getElementById('video-caption');
+    const items = document.querySelectorAll('.video-item');
+
+    const embed = (id) => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      frame.title = caption.textContent;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      player.querySelector('.video-facade, iframe')?.replaceWith(frame);
+    };
+
+    player.addEventListener('click', (e) => {
+      if (e.target.closest('.video-facade')) embed(player.dataset.video);
+    });
+
+    items.forEach(btn => btn.addEventListener('click', () => {
+      items.forEach(b => b.removeAttribute('aria-current'));
+      btn.setAttribute('aria-current', 'true');
+      player.dataset.video = btn.dataset.video;
+      caption.textContent = btn.dataset.title;
+      embed(btn.dataset.video);
+      if (window.innerWidth < 900) player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+  }
+
   // ----- Image viewer -----
   const modal = document.getElementById('modal');
   const modalImg = document.getElementById('modal-img');
