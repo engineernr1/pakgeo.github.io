@@ -1,40 +1,66 @@
-# Landing page for Dr. Abdur Rauf Nizami
+# Geology of Pakistan — Dr. Abdur Rauf Nizami
 
-This is a small static website template to present books, articles, sketches, and photographs.
+The website at **https://geologypakistan.com** preserves and presents the work of
+Dr. Abdur Rauf Nizami, a retired professor of geology, researcher and writer: his
+books (mostly in Urdu), articles, sketches and field photographs, all free to read online.
+
+It is a plain static site (HTML, CSS and a little JavaScript, with no build step)
+hosted on GitHub Pages.
 
 ## Files
-- `index.html` — main landing page
-- `assets/styles.css` — styles
-- `assets/script.js` — tiny JS for gallery modal and mobile menu
-- `assets/` — place images and PDF files here (see suggestions below)
 
-## Suggested asset filenames (place inside `assets/`)
-- `profile.jpg` — portrait used in hero (180×180 or larger, square)
-- `book1-cover.jpg` `book1.pdf` — cover image and PDF for book 1
-- `book2-cover.jpg` `book2.pdf` — second book
-- `article-2023.pdf`, `article-2018.pdf` — articles
-- `sketch1.jpg`, `sketch1-thumb.jpg`, ... — sketches and thumbnails
-- `photo1.jpg`, `photo1-thumb.jpg`, ... — photos and thumbnails
+| Path | What it is |
+|---|---|
+| `index.html` | The home page: intro, Books, Articles, Gallery, About & Contact |
+| `book1.html` | The online reader for books and articles: `book1.html?pdf_type=<type>&file=<pdf name>` |
+| `404.html` | Shown by GitHub Pages for any missing URL |
+| `assets/styles.css` | All styles. Colours and fonts are set at the top in `:root` |
+| `assets/script.js` | Mobile menu, scroll effects and the full-size image viewer |
+| `assets/books/urdu/` | Book PDFs |
+| `assets/articles/urdu/` | Article PDFs |
+| `assets/images/` | Portrait (`hero1.jpg`) and book covers (`image_<book>.jpg`) |
+| `sitemap.xml`, `robots.txt` | Help search engines find the site |
+| `CNAME` | Custom domain for GitHub Pages |
 
-Thumbnail recommendation: 400×300 (or 120–240px wide for small thumbs) saved as JPEG optimized for web.
+## Adding a book
 
-## Customization tips
-- Replace placeholder text (name, bio, email) with real content.
-- To change the accent color, edit `--accent` in `assets/styles.css`.
-- Swap Google Fonts or remove the link if you prefer local fonts.
+1. Put the PDF in `assets/books/urdu/` and the cover image in `assets/images/`.
+2. In `book1.html`, add the PDF under `urdu_book` in the `CATALOG` list (the reader
+   refuses files that aren't listed):
+   ```js
+   'book4_name.pdf': {"title": "English title", "urdu": "اردو عنوان"},
+   ```
+3. In `index.html`, copy one `<article class="book">` block inside `.book-grid` and
+   change the cover, titles, description and link
+   (`book1.html?pdf_type=urdu_book&file=book4_name.pdf`).
 
-## Accessibility & metadata
-- Images include alt attributes — replace them with descriptive alt text.
-- The page includes basic JSON-LD Person schema in the head. Edit the properties as needed.
+Books are read online only; the site has no download buttons by choice.
 
-## Deploying on GitHub Pages
-If your repository is named `engineernr1.github.io`, simply push these files to the repository's `main` (or default) branch — GitHub Pages will publish the site at:
-https://engineernr1.github.io/
+## Adding an article
 
-If your repo has a different name, enable Pages in repository Settings and point to the branch/folder where these files are located.
+1. Put the PDF in `assets/articles/urdu/`.
+2. Add it under `urdu_article` in the `CATALOG` list in `book1.html`.
+3. In `index.html`, find the right topic box in the Articles section and copy one
+   `<li>` in its `.article-list`. Change the file name, the Urdu title and the
+   English translation.
 
-## Want me to push these files to the repo?
-I can create and push these files for you (or open a PR). Tell me:
-- Do you want the files added to `main` branch of `engineernr1/pakgeo.github.io`?
-- Or would you prefer a new branch and a pull request?
-- Any special file names or content you'd like preset (author name, email, a few real book titles)?
+## Adding gallery images
+
+The Gallery shows a "coming soon" note for now. `index.html` has a commented-out
+example of the markup. Put images in `assets/gallery/`, along with a smaller
+thumbnail of each (about 600 px wide), then replace the `.empty-state` box with
+the example. Clicking a thumbnail opens the full image.
+
+## Preview locally
+
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. The book reader needs a server, so opening the
+file directly from disk won't work.
+
+## Deploying
+
+Push to the branch GitHub Pages publishes from (Settings → Pages). The `CNAME` file
+keeps the custom domain.

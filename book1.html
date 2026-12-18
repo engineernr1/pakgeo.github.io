@@ -1,31 +1,125 @@
-<div id="pdf-viewer" style="height: 100vh"></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reader — Geology of Pakistan</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2a36'/%3E%3Cpath d='M0 12 Q8 9 16 12 T32 11 V16 Q24 14 16 17 T0 16Z' fill='%23d49a3a'/%3E%3Cpath d='M0 19 Q8 16 16 20 T32 19 V24 Q24 22 16 25 T0 23Z' fill='%23b5543a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    .reader-bar { position: relative; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .reader-row { height: 64px; display: flex; align-items: center; gap: 1rem; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: .35rem; flex: none;
+      text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--ink-2);
+      padding: .45rem .8rem .45rem .55rem; border-radius: 999px;
+    }
+    .back-link:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+    .reader-title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: .75rem; }
+    .reader-title h1 {
+      font-family: var(--font-display); font-weight: 600; font-size: 1.1rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .reader-title .urdu { font-size: 1.05rem; line-height: 1.8; margin: 0; white-space: nowrap; }
+    #pdf-viewer { flex: 1; min-height: 0; }
+    .reader-error { margin: auto; text-align: center; padding: 2rem; }
+    .reader-error h2 { font-family: var(--font-display); margin-bottom: .5rem; }
+    .reader-error .btn { margin-top: 1.25rem; }
+    @media (max-width: 640px) {
+      .reader-title .urdu, .back-link .label { display: none; }
+      .reader-row { gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="reader-bar">
+    <div class="container reader-row">
+      <a class="back-link" href="index.html#books" aria-label="Back to all books">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="label">All books</span>
+      </a>
+      <div class="reader-title">
+        <h1 id="book-title">Book reader</h1>
+        <p class="urdu" id="book-urdu" lang="ur" dir="rtl"></p>
+      </div>
+    </div>
+  </header>
 
-<script type="module">
-  import EmbedPDF from 'https://cdn.jsdelivr.net/npm/@embedpdf/snippet@2/dist/embedpdf.js';
+  <main id="pdf-viewer"></main>
 
-  const params = new URLSearchParams(window.location.search);
-  const file = params.get('file');
-  const pdfType = params.get('pdf_type');
+  <script type="module">
+    // Only items listed here can be opened, so the page can't be pointed at other files.
+    // Links look like book1.html?pdf_type=urdu_article&file=eq.pdf
+    const FOLDERS = {
+      urdu_book: 'assets/books/urdu/',
+      urdu_article: 'assets/articles/urdu/',
+    };
+    const CATALOG = {
+      urdu_book: {
+        'book1_geotec.pdf': {"title": "Geotectonics", "urdu": "جیوٹیکٹانکس"},
+        'book2_safalyat.pdf': {"title": "Safaalyaat", "urdu": "سفالیات"},
+        'book3_qeemti.pdf': {"title": "Qeemti Dhaatain aur un ki Kach Dhaatain", "urdu": "قیمتی دھاتیں اور ان کی کچ دھاتیں"},
+      },
+      urdu_article: {
+        'eq.pdf': {"title": "Earthquakes: causes, types and scales", "urdu": "زلزلہ: اسباب،اقسام،اسکیل"},
+        'kashmirosarhad.pdf': {"title": "The Kashmir and Sarhad earthquake", "urdu": "زلزلہء کشمیروسرحد"},
+        'ziarateq.pdf': {"title": "The Ziarat Valley earthquake, 2008", "urdu": "زلزلہ وادئ زیارت 2008ء"},
+        'japaneq.pdf': {"title": "Japan, land of earthquakes", "urdu": "جاپان۔۔۔زلزلوں کی سرزمین"},
+        'japantsunami.pdf': {"title": "Japan's multi-hazard earthquake and tsunami, 2011", "urdu": "جاپان کا کثیرجہتی زلزلہ اور سونامی 2011 ء"},
+        'paktsunami.pdf': {"title": "The tsunami threat at Pakistan's doorstep", "urdu": "سونامی کا خطرہ ۔۔۔پاکستان کی دہلیز پر"},
+        'zaminkisaakht.pdf': {"title": "The internal structure of the Earth", "urdu": "زمین کی اندرونی ساخت"},
+        'khiskao.pdf': {"title": "Continental drift", "urdu": "براعظموں کا کھسکاؤ"},
+        'sumandrifarsh.pdf': {"title": "Spreading sea floors", "urdu": "پھیلتے ہوئے سمندری فرش"},
+        'geomag.pdf': {"title": "The Earth's magnetism", "urdu": "زمینی مقناطیسیت"},
+        'polar.pdf': {"title": "The Earth's wandering magnetic poles", "urdu": "زمین کے رواں دواں مقناطیسی قطبین"},
+        'petroleumtareekh.pdf': {"title": "Petroleum in historical perspective", "urdu": "پٹرولیم۔۔۔تاریخی تناظرمیں"},
+        'petroleumjadeed.pdf': {"title": "Petroleum: progress into the modern age", "urdu": "پٹرولیم۔۔۔جدید زمانے کی طرف پیش رفت"},
+        'nepheline.pdf': {"title": "Nepheline syenite: a remarkable industrial rock", "urdu": "نیفلین سائنائیٹ: ایک حیرت انگیز صنعتی چٹان"},
+        'article_urdu_taleemi1.pdf': {"title": "Privatising educational institutions? Absolutely not", "urdu": "تعلیمی اداروں کی نجکاری ۔۔۔۔۔قطعا نہیں"},
+        'article_urdu_taleemi2.pdf': {"title": "The present education system: what needs to be done", "urdu": "موجودہ نظام تعلیم ۔۔۔۔۔کرنے والے کام"},
+        'article_urdu_taleemi3.pdf': {"title": "The standing and responsibilities of teachers", "urdu": "اساتذہ کا مقام اور ذمہ داریاں"},
+      },
+    };
 
-  const basePaths = {
-    urdu_book: 'assets/books/urdu/',
-    english_book: 'assets/books/english',
-    urdu_article: 'assets/articles/urdu/'
-  };
+    const params = new URLSearchParams(location.search);
+    const file = params.get('file');
+    const type = params.get('pdf_type') || 'urdu_book';   // old links had no pdf_type
+    const book = CATALOG[type]?.[file];
+    const viewer = document.getElementById('pdf-viewer');
 
-  let src = '';
+    if (!book) {
+      viewer.innerHTML = `
+        <div class="reader-error">
+          <h2>Not found</h2>
+          <p>This link doesn't point to a book or article in the collection.</p>
+          <a class="btn btn-primary" href="index.html#books">Browse the collection</a>
+        </div>`;
+    } else {
+      const src = FOLDERS[type] + file;
+      document.title = `${book.title} — Geology of Pakistan`;
+      document.getElementById('book-title').textContent = book.title;
+      document.getElementById('book-urdu').textContent = book.urdu;
+      if (type.endsWith('_article')) {
+        const back = document.querySelector('.back-link');
+        back.href = 'index.html#articles';
+        back.setAttribute('aria-label', 'Back to all articles');
+        back.querySelector('.label').textContent = 'All articles';
+      }
 
-  if (pdfType && file && basePaths[pdfType]) {
-    src = basePaths[pdfType] + file;
-  } else {
-    console.warn('Invalid params, loading fallback PDF');
-    src = 'assets/fallback.pdf';
-  }
-
-  EmbedPDF.init({
-    type: 'container',
-    target: document.getElementById('pdf-viewer'),
-    src,
-    theme: { preference: 'system' }
-  });
-</script>
+      try {
+        const { default: EmbedPDF } = await import('https://cdn.jsdelivr.net/npm/@embedpdf/snippet@2/dist/embedpdf.js');
+        EmbedPDF.init({ type: 'container', target: viewer, src, theme: { preference: 'system' } });
+      } catch (err) {
+        // If the viewer library can't load, fall back to the browser's own PDF viewer.
+        viewer.innerHTML = `<iframe src="${src}" title="${book.title}" style="width:100%;height:100%;border:0"></iframe>`;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Books and articles are meant to be read in the online reader, not opened as raw PDFs from search results.
+Disallow: /assets/books/
+Disallow: /assets/articles/
+
+Sitemap: https://geologypakistan.com/sitemap.xml
