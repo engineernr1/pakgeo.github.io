@@ -1,7 +1,7 @@
 # Geology of Pakistan — Dr. Abdur Rauf Nizami
 
 The website at **https://geologypakistan.com** preserves and presents the work of
-Dr. Abdur Rauf Nizami, professor of geology, researcher and writer: his books
+Dr. Abdur Rauf Nizami, geology teacher, researcher and writer: his books
 (mostly in Urdu), research papers, articles and lectures, all free to read online.
 
 It is a plain static site (HTML, CSS and a little JavaScript, with no build step)
