@@ -19,12 +19,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261218-3">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-4">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://geologypakistan.com/#website",
+      "url": "https://geologypakistan.com/",
+      "name": "Geology of Pakistan",
+      "inLanguage": [
+        "en",
+        "ur"
+      ],
+      "about": {
+        "@id": "https://geologypakistan.com/#person"
+      }
+    },
     {
       "@type": "Person",
       "@id": "https://geologypakistan.com/#person",
@@ -34,9 +47,12 @@
       "url": "https://geologypakistan.com/",
       "image": "https://geologypakistan.com/assets/images/hero1.jpg",
       "affiliation": {
-        "@type": "CollegeOrUniversity",
+        "@type": "Organization",
         "name": "Institute of Geology, University of the Punjab",
-        "address": "Lahore, Pakistan"
+        "url": "https://pu.edu.pk/home/department/90081",
+        "parentOrganization": {
+          "@id": "https://pu.edu.pk/#org"
+        }
       },
       "knowsAbout": [
         "Sedimentology",
@@ -44,7 +60,64 @@
         "Geology of Pakistan",
         "Petroleum geology",
         "Earthquakes"
+      ],
+      "sameAs": [
+        "https://www.youtube.com/@geologyofpakistan8600"
       ]
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://pu.edu.pk/#org",
+      "name": "University of the Punjab",
+      "url": "https://pu.edu.pk/",
+      "sameAs": [
+        "https://en.wikipedia.org/wiki/University_of_the_Punjab"
+      ],
+      "address": "Lahore, Pakistan"
+    },
+    {
+      "@type": "Book",
+      "name": "Geotectonics",
+      "alternateName": "جیوٹیکٹانکس",
+      "inLanguage": "ur",
+      "datePublished": "2019",
+      "author": {
+        "@id": "https://geologypakistan.com/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Urdu Science Board",
+        "sameAs": "https://en.wikipedia.org/wiki/Urdu_Science_Board"
+      },
+      "url": "https://geologypakistan.com/book1.html?pdf_type=urdu_book&file=book1_geotec.pdf"
+    },
+    {
+      "@type": "Book",
+      "name": "Safaalyaat",
+      "alternateName": "سفالیات",
+      "inLanguage": "ur",
+      "about": "Ceramics",
+      "author": {
+        "@id": "https://geologypakistan.com/#person"
+      },
+      "publisher": {
+        "@id": "https://pu.edu.pk/#org"
+      },
+      "url": "https://geologypakistan.com/book1.html?pdf_type=urdu_book&file=book2_safalyat.pdf"
+    },
+    {
+      "@type": "Book",
+      "name": "Qeemti Dhaatain aur un ki Kach Dhaatain",
+      "alternateName": "قیمتی دھاتیں اور ان کی کچ دھاتیں",
+      "inLanguage": "ur",
+      "about": "Precious metals and their ores",
+      "author": {
+        "@id": "https://geologypakistan.com/#person"
+      },
+      "publisher": {
+        "@id": "https://pu.edu.pk/#org"
+      },
+      "url": "https://geologypakistan.com/book1.html?pdf_type=urdu_book&file=book3_qeemti.pdf"
     },
     {
       "@type": "ScholarlyArticle",
@@ -58,7 +131,11 @@
         "volumeNumber": "45",
         "isPartOf": {
           "@type": "Periodical",
-          "name": "Geological Bulletin of the Punjab University"
+          "name": "Geological Bulletin of the Punjab University",
+          "url": "https://pu.edu.pk/home/journal/31",
+          "publisher": {
+            "@id": "https://pu.edu.pk/#org"
+          }
         }
       },
       "pagination": "69-82",
@@ -76,7 +153,11 @@
         "volumeNumber": "45",
         "isPartOf": {
           "@type": "Periodical",
-          "name": "Geological Bulletin of the Punjab University"
+          "name": "Geological Bulletin of the Punjab University",
+          "url": "https://pu.edu.pk/home/journal/31",
+          "publisher": {
+            "@id": "https://pu.edu.pk/#org"
+          }
         }
       },
       "pagination": "37-47",
@@ -94,7 +175,11 @@
         "volumeNumber": "45",
         "isPartOf": {
           "@type": "Periodical",
-          "name": "Geological Bulletin of the Punjab University"
+          "name": "Geological Bulletin of the Punjab University",
+          "url": "https://pu.edu.pk/home/journal/31",
+          "publisher": {
+            "@id": "https://pu.edu.pk/#org"
+          }
         }
       },
       "pagination": "25-36",
@@ -130,7 +215,11 @@
         "volumeNumber": "44",
         "isPartOf": {
           "@type": "Periodical",
-          "name": "Geological Bulletin of the Punjab University"
+          "name": "Geological Bulletin of the Punjab University",
+          "url": "https://pu.edu.pk/home/journal/31",
+          "publisher": {
+            "@id": "https://pu.edu.pk/#org"
+          }
         }
       },
       "pagination": "69-84",
@@ -148,7 +237,11 @@
         "volumeNumber": "44",
         "isPartOf": {
           "@type": "Periodical",
-          "name": "Geological Bulletin of the Punjab University"
+          "name": "Geological Bulletin of the Punjab University",
+          "url": "https://pu.edu.pk/home/journal/31",
+          "publisher": {
+            "@id": "https://pu.edu.pk/#org"
+          }
         }
       },
       "pagination": "11-25",
@@ -166,7 +259,11 @@
         "volumeNumber": "43",
         "isPartOf": {
           "@type": "Periodical",
-          "name": "Geological Bulletin of the Punjab University"
+          "name": "Geological Bulletin of the Punjab University",
+          "url": "https://pu.edu.pk/home/journal/31",
+          "publisher": {
+            "@id": "https://pu.edu.pk/#org"
+          }
         }
       },
       "pagination": "35-67",
@@ -214,9 +311,9 @@
           <p class="eyebrow">Teacher · Researcher · Writer</p>
           <h1>A lifetime of <em>geology</em>, preserved for everyone</h1>
           <p class="lede">
-            Books, research papers and articles by a geology teacher at the University
-            of the Punjab, Lahore. Many are written in Urdu so the subject reaches more
-            students and readers, and all are free to read online.
+            Books, research papers and articles by a geology teacher at the <a class="inst-link" href="https://pu.edu.pk/" target="_blank" rel="noopener">University of the Punjab</a>,
+            Lahore. Many are written in Urdu so the subject reaches more students and
+            readers, and all are free to read online.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#books">
@@ -266,7 +363,7 @@
               <img src="assets/images/image_book1_geotec.jpg" alt="Cover of Geotectonics" width="510" height="769" loading="lazy">
             </a>
             <div class="book-body">
-              <p class="book-meta">Urdu Science Board · 2019</p>
+              <p class="book-meta"><a class="inst-link" href="https://en.wikipedia.org/wiki/Urdu_Science_Board" target="_blank" rel="noopener">Urdu Science Board</a> · 2019</p>
               <h3>Geotectonics</h3>
               <p class="urdu" lang="ur" dir="rtl">جیوٹیکٹانکس</p>
               <p class="book-desc">A book on geotectonics in the Urdu language.</p>
@@ -282,7 +379,7 @@
               <img src="assets/images/image_book2_safalyat.jpg" alt="Cover of Safaalyaat" width="1077" height="1638" loading="lazy">
             </a>
             <div class="book-body">
-              <p class="book-meta">Punjab University, Lahore</p>
+              <p class="book-meta"><a class="inst-link" href="https://pu.edu.pk/" target="_blank" rel="noopener">Punjab University</a>, Lahore</p>
               <h3>Safaalyaat</h3>
               <p class="urdu" lang="ur" dir="rtl">سفالیات</p>
               <p class="book-desc">A book on ceramics in the Urdu language.</p>
@@ -297,7 +394,7 @@
               <img src="assets/images/image_book3_qeemti.jpg" alt="Cover of Qeemti Dhaatain aur un ki Kach Dhaatain" width="1050" height="1592" loading="lazy">
             </a>
             <div class="book-body">
-              <p class="book-meta">Punjab University, Lahore</p>
+              <p class="book-meta"><a class="inst-link" href="https://pu.edu.pk/" target="_blank" rel="noopener">Punjab University</a>, Lahore</p>
               <h3>Qeemti Dhaatain aur un ki Kach Dhaatain</h3>
               <p class="urdu" lang="ur" dir="rtl">قیمتی دھاتیں اور ان کی کچ دھاتیں</p>
               <p class="book-desc">A book on precious metals and their ores in the Urdu language.</p>
@@ -493,7 +590,7 @@
         <header class="section-head reveal">
           <p class="eyebrow">Research</p>
           <h2>Research papers</h2>
-          <p class="section-intro">Peer-reviewed papers and conference abstracts from his work at the Institute of Geology, University of the Punjab. The PDFs open on the university's website.</p>
+          <p class="section-intro">Peer-reviewed papers and conference abstracts from his work at the <a class="inst-link" href="https://pu.edu.pk/home/department/90081" target="_blank" rel="noopener">Institute of Geology</a>, <a class="inst-link" href="https://pu.edu.pk/" target="_blank" rel="noopener">University of the Punjab</a>. The PDFs open on the university's website.</p>
         </header>
 
         <div class="research-grid">
@@ -505,7 +602,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Sedimentological attributes of the Middle Jurassic Loralai Formation, Khidirzai Nala Section, Western Sulaiman Fold and Thrust Belt, District Zhob, Balochistan, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong>, Ashraf, M., Razi, S.M.S.A. &amp; Hamid, K.</p>
-                <p class="paper-venue"><em>Geological Bulletin of the Punjab University</em>, vol. 45, pp. 69–82</p>
+                <p class="paper-venue"><em><a class="inst-link" href="https://pu.edu.pk/home/journal/31" target="_blank" rel="noopener">Geological Bulletin of the Punjab University</a></em>, vol. 45, pp. 69–82</p>
                 <a class="paper-link" href="https://pu.edu.pk/images/journal/geology/PDF-FILES/GBPU-005%20Vol.%2045%20(2010).pdf" target="_blank" rel="noopener">Read PDF · 2 MB <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </li>
@@ -514,7 +611,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Development of the earthquake prediction techniques in the context of disaster mitigation</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Rana, M.T.</p>
-                <p class="paper-venue"><em>Geological Bulletin of the Punjab University</em>, vol. 45, pp. 37–47</p>
+                <p class="paper-venue"><em><a class="inst-link" href="https://pu.edu.pk/home/journal/31" target="_blank" rel="noopener">Geological Bulletin of the Punjab University</a></em>, vol. 45, pp. 37–47</p>
                 <a class="paper-link" href="https://pu.edu.pk/images/journal/geology/PDF-FILES/GBPU-003%20Vol.%2045%20(2010).pdf" target="_blank" rel="noopener">Read PDF · 0.6 MB <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </li>
@@ -523,7 +620,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Petrographic and biostratigraphic studies on sedimentary sequences of Multanai area, Pishin Basin, Balochistan, Pakistan</h4>
                 <p class="paper-authors">Ashraf, M., <strong>Nizami, A.R.</strong> &amp; Butt, A.A.</p>
-                <p class="paper-venue"><em>Geological Bulletin of the Punjab University</em>, vol. 45, pp. 25–36</p>
+                <p class="paper-venue"><em><a class="inst-link" href="https://pu.edu.pk/home/journal/31" target="_blank" rel="noopener">Geological Bulletin of the Punjab University</a></em>, vol. 45, pp. 25–36</p>
                 <a class="paper-link" href="https://pu.edu.pk/images/journal/geology/PDF-FILES/GBPU-002%20Vol.%2045%20(2010).pdf" target="_blank" rel="noopener">Read PDF · 0.4 MB <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </li>
@@ -541,7 +638,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Microfacies analysis and diagenetic settings of the Middle Jurassic Samana Suk Formation, Sheikh Budin Hill Section, Trans Indus Ranges, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Sheikh, R.A.</p>
-                <p class="paper-venue"><em>Geological Bulletin of the Punjab University</em>, vol. 44, pp. 69–84</p>
+                <p class="paper-venue"><em><a class="inst-link" href="https://pu.edu.pk/home/journal/31" target="_blank" rel="noopener">Geological Bulletin of the Punjab University</a></em>, vol. 44, pp. 69–84</p>
                 <a class="paper-link" href="https://pu.edu.pk/images/journal/geology/PDF-FILES/Vol_44_69-84.pdf" target="_blank" rel="noopener">Read PDF · 1.8 MB <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </li>
@@ -550,7 +647,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Sedimentology of the Middle Jurassic Samana Suk Formation, Makarwal Section, Surghar Range, Trans Indus Ranges, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Sheikh, R.A.</p>
-                <p class="paper-venue"><em>Geological Bulletin of the Punjab University</em>, vol. 44, pp. 11–25</p>
+                <p class="paper-venue"><em><a class="inst-link" href="https://pu.edu.pk/home/journal/31" target="_blank" rel="noopener">Geological Bulletin of the Punjab University</a></em>, vol. 44, pp. 11–25</p>
                 <a class="paper-link" href="https://pu.edu.pk/images/journal/geology/PDF-FILES/Vol_44_11-25.pdf" target="_blank" rel="noopener">Read PDF · 1.7 MB <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </li>
@@ -559,7 +656,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Sedimentology of Samana Suk Formation, Chichali Nala Section, Surghar Range, Trans Indus Ranges, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Sheikh, R.A.</p>
-                <p class="paper-venue"><em>Geological Bulletin of the Punjab University</em>, vol. 43, pp. 35–67</p>
+                <p class="paper-venue"><em><a class="inst-link" href="https://pu.edu.pk/home/journal/31" target="_blank" rel="noopener">Geological Bulletin of the Punjab University</a></em>, vol. 43, pp. 35–67</p>
                 <a class="paper-link" href="https://pu.edu.pk/images/journal/geology/pdf/2008-43.pdf" target="_blank" rel="noopener">Full volume PDF · 51 MB <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </li>
@@ -573,7 +670,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Salt tectonics of the Karoli area, Central Salt Range, Sub-Himalayas, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong></p>
-                <p class="paper-venue">Listed by the Institute of Geology, University of the Punjab. Publication details not recorded.</p>
+                <p class="paper-venue">Listed by the <a class="inst-link" href="https://pu.edu.pk/home/department/90081" target="_blank" rel="noopener">Institute of Geology</a>, University of the Punjab. Publication details not recorded.</p>
               </div>
             </li>
             <li class="paper" id="reservoir-2008">
@@ -581,7 +678,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Reservoir potential of the Middle Jurassic Samana Suk Formation, Sheikh Buddin Hill Section, Trans Indus Ranges, Northwestern Indo-Pakistan Plate, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Sheikh, R.A.</p>
-                <p class="paper-venue">Abstract, 33rd International Geological Congress, Oslo, Norway, 6–14 August 2008.</p>
+                <p class="paper-venue">Abstract, 33rd <a class="inst-link" href="https://en.wikipedia.org/wiki/International_Geological_Congress" target="_blank" rel="noopener">International Geological Congress</a>, Oslo, Norway, 6–14 August 2008.</p>
               </div>
             </li>
             <li class="paper" id="nisai-2008">
@@ -589,7 +686,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Sedimentology of the Upper Eocene Nisai Formation, Pishin Basin, Balochistan, Northern Indo-Pakistan Plate, Pakistan</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Ashraf, M.</p>
-                <p class="paper-venue">Abstract, 33rd International Geological Congress, Oslo, Norway, 6–14 August 2008.</p>
+                <p class="paper-venue">Abstract, 33rd <a class="inst-link" href="https://en.wikipedia.org/wiki/International_Geological_Congress" target="_blank" rel="noopener">International Geological Congress</a>, Oslo, Norway, 6–14 August 2008.</p>
               </div>
             </li>
             <li class="paper" id="muzaffarabad-2008">
@@ -597,7 +694,7 @@
               <div class="paper-body">
                 <h4 class="paper-title">Post Kashmir Earthquake, 2005: scenario of the Muzaffarabad City and environs, Azad Jammu and Kashmir</h4>
                 <p class="paper-authors"><strong>Nizami, A.R.</strong> &amp; Zia-ud-Din</p>
-                <p class="paper-venue">Abstract, International Symposium on Post Kashmir Earthquake 2005 Scenario, University of Peshawar, Baragali Campus, 20–22 August 2008, p. 25.</p>
+                <p class="paper-venue">Abstract, International Symposium on Post Kashmir Earthquake 2005 Scenario, <a class="inst-link" href="https://www.uop.edu.pk/" target="_blank" rel="noopener">University of Peshawar</a>, Baragali Campus, 20–22 August 2008, p. 25.</p>
               </div>
             </li>
             </ol>
@@ -687,7 +784,7 @@
           <p class="eyebrow">About</p>
           <h2>Dr. Abdur Rauf Nizami</h2>
           <p class="about-text">
-            A teacher at the Institute of Geology, University of the Punjab, Lahore,
+            A teacher at the <a class="inst-link" href="https://pu.edu.pk/home/department/90081" target="_blank" rel="noopener">Institute of Geology</a>, <a class="inst-link" href="https://pu.edu.pk/" target="_blank" rel="noopener">University of the Punjab</a>, Lahore,
             Dr. Nizami spent decades teaching and studying the geology of Pakistan. Alongside
             his research he wrote books and many articles in Urdu, bringing the subject to
             students and readers in their own language.
@@ -732,7 +829,7 @@
     </figure>
   </div>
 
-  <script src="assets/script.js?v=20261218-3" defer></script>
-  <script src="assets/fieldmap.js?v=20261218-3" defer></script>
+  <script src="assets/script.js?v=20261218-4" defer></script>
+  <script src="assets/fieldmap.js?v=20261218-4" defer></script>
 </body>
 </html>
