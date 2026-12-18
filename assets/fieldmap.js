@@ -1,0 +1,132 @@
+// Field-areas map in the Research section.
+// Leaflet and the map tiles load only when the map scrolls into view.
+// To add a place: copy an entry in PLACES. `works` link to a paper on this page
+// (#id from index.html) or to an Urdu article in the reader.
+(() => {
+  const PLACES = [
+    {
+      name: 'Chichali Nala, Surghar Range', lat: 32.93, lng: 71.40, kind: 'paper',
+      works: [{ label: 'Samana Suk Formation, Chichali Nala Section (2007)', href: '#chichali-2007' }],
+    },
+    {
+      name: 'Makarwal, Surghar Range', lat: 32.90, lng: 71.17, kind: 'paper',
+      works: [{ label: 'Samana Suk Formation, Makarwal Section (2009)', href: '#makarwal-2009' }],
+    },
+    {
+      name: 'Sheikh Budin Hill, Marwat Range', lat: 32.30, lng: 70.81, kind: 'paper',
+      works: [
+        { label: 'Samana Suk microfacies and diagenesis (2009)', href: '#sheikh-budin-2009' },
+        { label: 'Reservoir potential of the Samana Suk Formation (2008)', href: '#reservoir-2008' },
+      ],
+    },
+    {
+      name: 'Karoli area, Central Salt Range', lat: 32.66, lng: 72.75, kind: 'paper',
+      works: [
+        { label: 'Sakesar Limestone microfacies (2010)', href: '#sakesar-2010' },
+        { label: 'Salt tectonics of the Karoli area (2010)', href: '#salt-tectonics-2010' },
+      ],
+    },
+    {
+      name: 'Khidirzai Nala, District Zhob', lat: 31.33, lng: 69.68, kind: 'paper',
+      works: [{ label: 'Loralai Formation sedimentology (2010)', href: '#loralai-2010' }],
+    },
+    {
+      name: 'Pishin Basin, Balochistan', lat: 30.85, lng: 67.55, kind: 'paper',
+      works: [
+        { label: 'Multanai area petrography and biostratigraphy (2010)', href: '#multanai-2010' },
+        { label: 'Nisai Formation sedimentology (2008)', href: '#nisai-2008' },
+      ],
+    },
+    {
+      name: 'Muzaffarabad, Azad Kashmir', lat: 34.37, lng: 73.47, kind: 'paper',
+      works: [
+        { label: 'Muzaffarabad after the 2005 earthquake (2008)', href: '#muzaffarabad-2008' },
+        { label: 'زلزلہء کشمیروسرحد', href: 'book1.html?pdf_type=urdu_article&file=kashmirosarhad.pdf', urdu: true },
+      ],
+    },
+    {
+      name: 'Ziarat Valley, Balochistan', lat: 30.38, lng: 67.73, kind: 'article',
+      works: [{ label: 'زلزلہ وادئ زیارت 2008ء', href: 'book1.html?pdf_type=urdu_article&file=ziarateq.pdf', urdu: true }],
+    },
+    {
+      name: 'Makran coast', lat: 25.27, lng: 63.48, kind: 'article',
+      works: [{ label: 'سونامی کا خطرہ ۔۔۔پاکستان کی دہلیز پر', href: 'book1.html?pdf_type=urdu_article&file=paktsunami.pdf', urdu: true }],
+    },
+  ];
+
+  const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+
+  const el = document.getElementById('fieldmap');
+  if (!el) return;
+
+  function load(tag, attrs) {
+    return new Promise((resolve, reject) => {
+      const node = document.createElement(tag);
+      Object.assign(node, attrs, { onload: resolve, onerror: reject });
+      node.crossOrigin = '';
+      document.head.appendChild(node);
+    });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  async function init() {
+    try {
+      await Promise.all([
+        load('link', { rel: 'stylesheet', href: LEAFLET_CSS }),
+        load('script', { src: LEAFLET_JS }),
+      ]);
+    } catch {
+      el.innerHTML = '<p class="fieldmap-fallback">The map could not be loaded. The field areas are named in each paper above.</p>';
+      return;
+    }
+
+    el.innerHTML = '';
+    const L = window.L;
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 15,
+      attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+    }).addTo(map);
+
+    const markers = PLACES.map(p => {
+      const items = p.works.map(w =>
+        `<li><a href="${w.href}"${w.urdu ? ' class="urdu-link" lang="ur" dir="rtl"' : ''}>${escapeHtml(w.label)}</a></li>`).join('');
+      return L.circleMarker([p.lat, p.lng], {
+        radius: 9,
+        weight: 2,
+        color: '#fff',
+        fillColor: p.kind === 'paper' ? '#b5543a' : '#d49a3a',
+        fillOpacity: 0.95,
+      })
+        .bindTooltip(p.name)
+        .bindPopup(`<strong>${escapeHtml(p.name)}</strong><ul>${items}</ul>`)
+        .addTo(map);
+    });
+
+    const bounds = L.featureGroup(markers).getBounds();
+    map.fitBounds(bounds, { padding: [30, 30] });
+    // Re-measure once layout settles (the section fades in), then fit Pakistan again.
+    setTimeout(() => { map.invalidateSize(); map.fitBounds(bounds, { padding: [30, 30] }); }, 400);
+
+    // Scroll-wheel zoom only after the visitor clicks the map, so the page scrolls normally.
+    map.once('click', () => map.scrollWheelZoom.enable());
+
+    // Close the popup when following a link to a paper on this page.
+    el.addEventListener('click', e => {
+      if (e.target.closest('.leaflet-popup a[href^="#"]')) map.closePopup();
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { obs.disconnect(); init(); }
+    }, { rootMargin: '300px' });
+    obs.observe(el);
+  } else {
+    init();
+  }
+})();

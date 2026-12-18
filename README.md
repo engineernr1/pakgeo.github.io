@@ -11,11 +11,12 @@ hosted on GitHub Pages.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The home page: intro, Books, Articles, Gallery, About & Contact |
+| `index.html` | The home page: intro, Books, Research, Articles, Gallery, About & Contact |
 | `book1.html` | The online reader for books and articles: `book1.html?pdf_type=<type>&file=<pdf name>` |
 | `404.html` | Shown by GitHub Pages for any missing URL |
 | `assets/styles.css` | All styles. Colours and fonts are set at the top in `:root` |
 | `assets/script.js` | Mobile menu, scroll effects and the full-size image viewer |
+| `assets/fieldmap.js` | The field-areas map in the Research section, with its list of places |
 | `assets/books/urdu/` | Book PDFs |
 | `assets/articles/urdu/` | Article PDFs |
 | `assets/images/` | Portrait (`hero1.jpg`) and book covers (`image_<book>.jpg`) |
@@ -44,6 +45,21 @@ Books are read online only; the site has no download buttons by choice.
    `<li>` in its `.article-list`. Change the file name, the Urdu title and the
    English translation.
 
+## Adding a research paper
+
+Research papers are linked to where they're published (mostly the University of
+the Punjab's website), not stored here, to save space.
+
+1. In `index.html`, in the Research section, copy one `<li class="paper">` under
+   *Journal papers* (or *Abstracts & other work*). Keep the list newest first, and
+   give it a unique `id`, such as `salt-range-2011`.
+2. Add the paper to the `"@graph"` list in the `application/ld+json` block at
+   the top of `index.html`. This helps search engines.
+3. If it covers a new area, add a pin to `PLACES` in `assets/fieldmap.js`, linking
+   to `#<id>`. Find coordinates by right-clicking the place on Google Maps.
+4. If the total changes, update the counts: the number badge next to the list
+   heading and the "Research papers" figure in the intro.
+
 ## Adding gallery images
 
 The Gallery shows a "coming soon" note for now. `index.html` has a commented-out
@@ -56,7 +72,7 @@ the example. Clicking a thumbnail opens the full image.
 The pages load `assets/styles.css?v=…` and `assets/script.js?v=…`. Browsers keep
 these files for a while, so after editing either one, change the `v=` number to
 today's date (for example `v=20270105`) in `index.html`, `book1.html` and
-`404.html`. Visitors then get the new file straight away instead of a stale
+`404.html`. `index.html` has it on three lines. Visitors then get the new file straight away instead of a stale
 copy that scrambles the layout.
 
 ## Preview locally
