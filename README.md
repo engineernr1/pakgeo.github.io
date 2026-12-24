@@ -29,6 +29,8 @@ hosted on GitHub Pages.
 2. In `index.html`, copy one `<article class="book">` block inside `.book-grid` and
    change the cover, titles, description and link
    (`book1.html?pdf_type=urdu_book&file=book4_name.pdf`).
+3. Add its reader address to `sitemap.xml` (copy a line and change the file name),
+   so Google can find it.
 
 Titles are written only in `index.html`. The reader (`book1.html`) opens a file
 only if `index.html` links to it, and reads the titles from that link's card.
@@ -41,6 +43,8 @@ Books are read online only; the site has no download buttons by choice.
 2. In `index.html`, find the right topic box in the Articles section and copy one
    `<li>` in its `.article-list`. Change the file name, the Urdu title and the
    English translation. The reader and the map pick up the titles from there.
+3. Add its reader address to `sitemap.xml` (copy a line and change the file name),
+   so Google can find it.
 
 ## Adding a research paper
 

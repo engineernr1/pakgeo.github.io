@@ -4,7 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reader — Geology of Pakistan</title>
-  <meta name="robots" content="noindex">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2a36'/%3E%3Cpath d='M0 12 Q8 9 16 12 T32 11 V16 Q24 14 16 17 T0 16Z' fill='%23d49a3a'/%3E%3Cpath d='M0 19 Q8 16 16 20 T32 19 V24 Q24 22 16 25 T0 23Z' fill='%23b5543a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +72,7 @@
     async function findTitles() {
       if (!Object.hasOwn(FOLDERS, type) || !file) return null;
       const res = await fetch('index.html');
-      if (!res.ok) return null;
+      if (!res.ok) throw new Error('index.html: ' + res.status);
       const page = new DOMParser().parseFromString(await res.text(), 'text/html');
       for (const a of page.querySelectorAll('a[href*="book1.html"]')) {
         const q = new URL(a.getAttribute('href'), location.href).searchParams;
@@ -86,6 +85,10 @@
       return null;
     }
 
+    function addToHead(tag, attrs) {
+      document.head.appendChild(Object.assign(document.createElement(tag), attrs));
+    }
+
     function notFound() {
       viewer.innerHTML = `
         <div class="reader-error">
@@ -96,13 +99,19 @@
     }
 
     let book = null;
-    try { book = await findTitles(); } catch { /* treated as not found */ }
+    let failed = false;   // the home page couldn't be read, so we can't tell
+    try { book = await findTitles(); } catch { failed = true; }
 
     if (!book) {
       notFound();
+      // Keep bad links out of search results, but not on a passing network error.
+      if (!failed) addToHead('meta', { name: 'robots', content: 'noindex' });
     } else {
       const src = FOLDERS[type] + file;
-      document.title = `${book.title} — Geology of Pakistan`;
+      // For search engines: each item has its own title, description and address.
+      document.title = `${book.urdu} | ${book.title} — Geology of Pakistan`;
+      addToHead('meta', { name: 'description', content: `Read “${book.title}” (${book.urdu}) by Dr. Abdur Rauf Nizami online, free, in Urdu.` });
+      addToHead('link', { rel: 'canonical', href: `https://geologypakistan.com/book1.html?pdf_type=${type}&file=${file}` });
       document.getElementById('book-title').textContent = book.title;
       document.getElementById('book-urdu').textContent = book.urdu;
       if (type.endsWith('_article')) {
