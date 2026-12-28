@@ -105,6 +105,8 @@ for r in rows(wb['Samples']):
     sid = text(r.get('Sample no.')).upper()
     if not sid or sid == 'S000':            # S000 is the worked example
         continue
+    if not any(text(v) for k, v in r.items() if k != 'Sample no.'):   # a number with nothing filled in yet
+        continue
     if not re.fullmatch(r'S\d{3}', sid):
         problems.append(f'"{sid}": sample numbers look like S001.'); continue
     if sid in seen:
