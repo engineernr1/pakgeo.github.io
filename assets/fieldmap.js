@@ -126,7 +126,8 @@
     const rings = await outline;
     el.innerHTML = '';
     const L = window.L;
-    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.1 });
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.1, inertia: false, zoomControl: false });
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 15,
       attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
@@ -164,13 +165,35 @@
         .addTo(map);
     });
 
-    // Fit the country to the frame; visitors can zoom in from there, but not out or away.
+    // The starting position shows the whole country. Fully zoomed out, the map stays
+    // there; once zoomed in it can be dragged, and springs back if it leaves the country.
+    let home = null;
     const bounds = rings ? L.latLngBounds(rings.flat()) : L.featureGroup(markers).getBounds();
     const fit = () => {
-      map.invalidateSize(); map.setMinZoom(0);
+      home = null; map.invalidateSize(); map.setMinZoom(0);
       map.fitBounds(bounds, { padding: rings ? [14, 14] : [30, 30], animate: false });
-      map.setMinZoom(map.getZoom()); map.setMaxBounds(bounds.pad(.15));
+      map.setMinZoom(map.getZoom());
+      home = map.getCenter(); settle();
     };
+    // After a drag, the middle of the view must still be on the country
+    const stayInside = () => {
+      if (!rings) return;
+      const c = map.getCenter();
+      const inside = rings.some(r => r.reduce((odd, [y, x], i) => {
+        const [y2, x2] = r[(i || r.length) - 1];
+        return (y > c.lat) !== (y2 > c.lat) && c.lng < (x2 - x) * (c.lat - y) / (y2 - y) + x ? !odd : odd;
+      }, false));
+      if (!inside) map.panTo(rings.flat().reduce((best, pt) => (c.distanceTo(pt) < c.distanceTo(best) ? pt : best)));
+    };
+    const settle = () => {
+      if (!home) return;
+      const out = map.getZoom() <= map.getMinZoom() + .01;
+      map.dragging[out ? 'disable' : 'enable']();
+      // A pop-up may nudge the map to fit; everything returns once it is closed
+      if (out && !el.querySelector('.leaflet-popup') && map.latLngToContainerPoint(home).distanceTo(map.getSize().divideBy(2)) > 2) map.panTo(home);
+    };
+    map.on('zoomend moveend', settle).on('popupclose', () => setTimeout(settle, 300))
+      .on('dragend', stayInside);
     fit();
     let width = el.clientWidth;                            // refit when the page layout settles or changes
     new ResizeObserver(() => { if (el.clientWidth !== width) { width = el.clientWidth; fit(); } }).observe(el);
