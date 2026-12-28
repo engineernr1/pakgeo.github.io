@@ -49,6 +49,8 @@ Books are read online only; the site has no download buttons by choice.
    English translation. The reader and the map pick up the titles from there.
 3. Add its reader address to `sitemap.xml` (copy a line and change the file name),
    so Google can find it.
+4. If it is about a particular place, add it to that place in `PLACES` in
+   `assets/fieldmap.js`, like the Urdu articles already there.
 
 ## Adding a research paper
 
@@ -63,8 +65,9 @@ the Punjab's website), not stored here, to save space.
    oldest visible item into it and update its "Show N older" label.
 2. Add the paper to the `"@graph"` list in the `application/ld+json` block at
    the top of `index.html`. This helps search engines.
-3. If it covers a new area, add a pin to `PLACES` in `assets/fieldmap.js`, linking
-   to `#<id>`. Links to items in a collapsed list open that list automatically.
+3. If it is about a particular place, put it on the map: in `PLACES` in
+   `assets/fieldmap.js`, add a line linking to `#<id>` under that place, or copy an
+   entry for a new place (name, latitude, longitude). The pin colours itself. Links to items in a collapsed list open that list automatically.
 4. If the total changes, update the counts: the number badge next to the list
    heading and the "Research papers" figure in the intro.
 
