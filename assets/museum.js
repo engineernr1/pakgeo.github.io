@@ -14,8 +14,8 @@ const narrow = matchMedia('(max-width: 860px)');
 // Colours of the International Chronostratigraphic Chart, in the order of the Ages sheet
 const COLOURS = ['#f0637f', '#7fa056', '#009e7a', '#b3e1b6', '#cb8c37', '#67a599', '#f04028', '#a04bb3', '#34b2c9', '#7fc64e', '#fd9a52', '#ffe619', '#f9f97f'];
 const WORDS = {
-  en: { title: 'The stones he brought home', intro: 'Rocks, minerals and fossils collected across Pakistan by Dr. Abdur Rauf Nizami.', begin: 'Explore the map', places: 'Choose a place', placesHint: 'Each spot is an area where he collected. Click one to see what it holds.', onward: 'The collection', whole: 'Whole map', all: (n, a) => `All ${n} from ${a}`, seeAll: 'See these in the collection', allAges: 'Show all ages', only: (a) => `Only ${a} samples`, tapAge: 'Tap a colour to choose an age', prev: 'Previous', next: 'Next', browse: 'Browse the collection', proto: 'Prototype. The samples shown are drawn placeholders, not pieces from the collection.', collection: 'The collection', hint: 'Choose an area on the map, or an age on the timeline below.', search: 'Search', reset: 'Show all', more: 'Look closer', Rock: 'Rocks', Mineral: 'Minerals', Fossil: 'Fossils', of: (n, t) => n === t ? `${t} sample${t === 1 ? '' : 's'}` : `${n} of ${t} samples`, none: 'No samples match. Try another area or age.', my: 'million years', area: 'Found in', age: 'Age', formation: 'Rock formation', collected: 'Collected', size: 'Size', number: 'Sample no.', paper: 'His paper', tag: 'Placeholder, not a piece from the collection', zoom: 'Zoom in or out' },
-  ur: { title: 'پتھر جو وہ گھر لائے', intro: 'ڈاکٹر عبدالرؤف نظامی کے پاکستان بھر سے جمع کیے ہوئے پتھر، معدنیات اور فوسل۔', begin: 'نقشہ دیکھیں', places: 'علاقہ منتخب کریں', placesHint: 'ہر نقطہ ایک علاقہ ہے جہاں سے انہوں نے نمونے جمع کیے۔ دیکھنے کے لیے کلک کریں۔', onward: 'مجموعہ', whole: 'پورا نقشہ', all: (n, a) => `${a} کے تمام ${n} نمونے`, seeAll: 'یہ نمونے مجموعے میں دیکھیں', allAges: 'تمام ادوار دکھائیں', only: (a) => `صرف ${a} کے نمونے`, tapAge: 'دور چننے کے لیے کسی رنگ کو چھوئیں', prev: 'پچھلا', next: 'اگلا', browse: 'مجموعہ دیکھیں', proto: 'آزمائشی نمونہ۔ یہاں دکھائے گئے پتھر عارضی خاکے ہیں، اصل مجموعے کا حصہ نہیں۔', collection: 'مجموعہ', hint: 'نقشے پر علاقہ یا نیچے وقت کی پٹی پر دور منتخب کریں۔', search: 'تلاش', reset: 'سب دکھائیں', more: 'قریب سے دیکھیں', Rock: 'چٹانیں', Mineral: 'معدنیات', Fossil: 'فوسل', of: (n, t) => n === t ? `${t} نمونے` : `${t} میں سے ${n} نمونے`, none: 'کوئی نمونہ نہیں ملا۔ دوسرا علاقہ یا دور منتخب کریں۔', my: 'ملین سال', area: 'علاقہ', age: 'دور', formation: 'چٹانی فارمیشن', collected: 'کب جمع کیا', size: 'سائز', number: 'نمونہ نمبر', paper: 'ان کا مقالہ', tag: 'عارضی خاکہ، اصل مجموعے کا حصہ نہیں', zoom: 'بڑا یا چھوٹا کریں' },
+  en: { title: 'The stones he brought home', intro: 'Rocks, minerals and fossils collected across Pakistan by Dr. Abdur Rauf Nizami.', begin: 'Explore the map', places: 'Choose a place', placesHint: 'Each spot is an area where he collected. Click one to see what it holds.', onward: 'The collection', whole: 'Whole map', all: (n, a) => `All ${n} from ${a}`, moreSamples: 'Show more samples', seeAll: 'See these in the collection', allAges: 'Show all ages', only: (a) => `Only ${a} samples`, tapAge: 'Tap a colour to choose an age', prev: 'Previous', next: 'Next', browse: 'Browse the collection', proto: 'Prototype. The samples shown are drawn placeholders, not pieces from the collection.', collection: 'The collection', hint: 'Choose an area on the map, or an age on the timeline below.', search: 'Search', reset: 'Show all', more: 'Look closer', Rock: 'Rocks', Mineral: 'Minerals', Fossil: 'Fossils', of: (n, t) => n === t ? `${t} sample${t === 1 ? '' : 's'}` : `${n} of ${t} samples`, none: 'No samples match. Try another area or age.', my: 'million years', area: 'Found in', age: 'Age', formation: 'Rock formation', collected: 'Collected', size: 'Size', number: 'Sample no.', paper: 'His paper', tag: 'Placeholder, not a piece from the collection', zoom: 'Zoom in or out' },
+  ur: { title: 'پتھر جو وہ گھر لائے', intro: 'ڈاکٹر عبدالرؤف نظامی کے پاکستان بھر سے جمع کیے ہوئے پتھر، معدنیات اور فوسل۔', begin: 'نقشہ دیکھیں', places: 'علاقہ منتخب کریں', placesHint: 'ہر نقطہ ایک علاقہ ہے جہاں سے انہوں نے نمونے جمع کیے۔ دیکھنے کے لیے کلک کریں۔', onward: 'مجموعہ', whole: 'پورا نقشہ', all: (n, a) => `${a} کے تمام ${n} نمونے`, moreSamples: 'مزید نمونے دکھائیں', seeAll: 'یہ نمونے مجموعے میں دیکھیں', allAges: 'تمام ادوار دکھائیں', only: (a) => `صرف ${a} کے نمونے`, tapAge: 'دور چننے کے لیے کسی رنگ کو چھوئیں', prev: 'پچھلا', next: 'اگلا', browse: 'مجموعہ دیکھیں', proto: 'آزمائشی نمونہ۔ یہاں دکھائے گئے پتھر عارضی خاکے ہیں، اصل مجموعے کا حصہ نہیں۔', collection: 'مجموعہ', hint: 'نقشے پر علاقہ یا نیچے وقت کی پٹی پر دور منتخب کریں۔', search: 'تلاش', reset: 'سب دکھائیں', more: 'قریب سے دیکھیں', Rock: 'چٹانیں', Mineral: 'معدنیات', Fossil: 'فوسل', of: (n, t) => n === t ? `${t} نمونے` : `${t} میں سے ${n} نمونے`, none: 'کوئی نمونہ نہیں ملا۔ دوسرا علاقہ یا دور منتخب کریں۔', my: 'ملین سال', area: 'علاقہ', age: 'دور', formation: 'چٹانی فارمیشن', collected: 'کب جمع کیا', size: 'سائز', number: 'نمونہ نمبر', paper: 'ان کا مقالہ', tag: 'عارضی خاکہ، اصل مجموعے کا حصہ نہیں', zoom: 'بڑا یا چھوٹا کریں' },
 };
 
 let lang = 'en';
@@ -97,13 +97,18 @@ function addPins(view, kind) {
 
 /* ---------- The map room: whole map -> an area's samples -> one sample in front ---------- */
 const PER_PAGE = 6;
+const sharpen = () => {                       // swap in the detailed map the first time someone zooms
+  const img = new Image(); img.src = `${DIR}map-large.webp`;
+  img.decode().then(() => { world.cam.querySelector('img').src = img.src; }).catch(() => {});
+};
 const atlas = $('atlas'), world = new MapView($('world'));
+atlas.addEventListener('pointerenter', sharpen, { once: true });
 let here = '', front = null, page = 0;
 const inArea = (en) => samples.filter((s) => s.area === en && (!want.age || s.age === want.age)).sort((a, b) => b.star - a.star);
 const worldCam = () => {
   const small = narrow.matches, a = areaOf[here], all = world.fit(small ? 1 : .98);
   if (!a) return { ...all, ax: small ? .5 : .56, ay: small ? .56 : .5 };
-  return { x: a.x, y: a.y, z: Math.max(small ? .95 : 1.3, all.z * 2), ax: front && !small ? .2 : .5, ay: small ? (front ? .16 : .34) : .5 };
+  return { x: a.x, y: a.y, z: Math.max(small ? 1.5 : 2.1, all.z * 3.2), ax: front && !small ? .2 : .5, ay: small ? (front ? .16 : .34) : .5 };
 };
 const spotAt = () => { const c = worldCam(), r = $('stage').getBoundingClientRect(); return { x: r.left + c.ax * r.width, y: r.top + c.ay * r.height }; };
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
@@ -139,7 +144,7 @@ function room(change = {}, from) {
     return `<button type="button" class="chip-piece" data-piece="${s.id}" style="left:${x}%;top:${y}%"><img src="${pic(s, true)}" alt="" width="480" height="480">${tag('strong', s.name)}</button>`;
   }).join('');
   $('ring').scrollLeft = 0;
-  $('threads').innerHTML = small ? '' : lines.map(([x, y]) => `<line x1="50%" y1="50%" x2="${x}%" y2="${y}%"/>`).join('');
+  $('threads').innerHTML = small ? '' : lines.map(([x, y]) => `<line x1="${mix(50, x, .36)}%" y1="${mix(50, y, .36)}%" x2="${x}%" y2="${y}%"/>`).join('');
 
   // One sample in front, with its story
   const k = group.indexOf(front), many = group.length > 1;
@@ -151,7 +156,7 @@ function room(change = {}, from) {
   $('steps').innerHTML = [
     here && btn('whole', w('whole'), 'main'),
     front && many && btn('back', w('all')(group.length, name)),
-    here && !front && !small && pages > 1 && `<span class="turn"><button type="button" data-page="-1" aria-label="${w('prev')}" ${page ? '' : 'disabled'}>←</button><span>${page * PER_PAGE + 1}–${page * PER_PAGE + some.length} / ${group.length}</span><button type="button" data-page="1" aria-label="${w('next')}" ${page < pages - 1 ? '' : 'disabled'}>→</button></span>`,
+    here && !front && !small && pages > 1 && `<button type="button" id="more" lang="${lang}">${esc(w('moreSamples'))}</button><span>${page * PER_PAGE + 1}–${page * PER_PAGE + some.length} / ${group.length}</span>`,
     here && !front && btn('see-all', w('seeAll')),
     want.age && `<span class="only" lang="${lang}">${esc(w('only')(pick(ageOf[want.age])[0]))}</span>`, want.age && btn('all-ages', w('allAges')),
   ].filter(Boolean).join('');
@@ -278,7 +283,7 @@ document.addEventListener('click', (e) => {
   else if (d.spot) { settle(); room({ here: d.spot }, 'spot'); focus('[data-piece], .piece'); }
   else if (d.piece) { room({ front: byId[d.piece] }, b.querySelector('img').getBoundingClientRect()); focus('.piece'); }
   else if (d.step) { const g = inArea(here), k = g.indexOf(front); room({ front: g[(k + +d.step + g.length) % g.length] }, 'step'); focus(`[data-step="${d.step}"]`); }
-  else if (d.page) { room({ page: page + +d.page }, 'spot'); focus(`[data-page="${d.page}"]:enabled, [data-page]:enabled`); }
+  else if (b.id === 'more') { room({ page: (page + 1) % Math.ceil(inArea(here).length / PER_PAGE) }, 'spot'); focus('#more'); }
   else if (b.id === 'back') stepBack();
   else if (b.id === 'whole') { const a = here; room({ here: '' }); focus(`[data-spot="${a}"]`); }
   else if (b.id === 'see-all') { $('q').value = ''; explore({ type: '', q: '', area: here }, false); toExplore(); }
