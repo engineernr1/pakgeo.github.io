@@ -146,7 +146,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -185,7 +185,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -224,7 +224,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -263,7 +263,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": false,
+   "star": false,
    "placeholder": true,
    "photos": [
     {
@@ -302,7 +302,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -341,7 +341,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": false,
+   "star": false,
    "placeholder": true,
    "photos": [
     {
@@ -380,7 +380,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -419,7 +419,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -458,7 +458,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": false,
+   "star": false,
    "placeholder": true,
    "photos": [
     {
@@ -497,7 +497,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {
@@ -536,7 +536,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": false,
+   "star": false,
    "placeholder": true,
    "photos": [
     {
@@ -575,7 +575,7 @@
     "en": "",
     "ur": ""
    },
-   "tour": true,
+   "star": true,
    "placeholder": true,
    "photos": [
     {

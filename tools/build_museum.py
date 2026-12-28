@@ -89,7 +89,7 @@ for r in rows(wb['Samples']):
         'size': text(r.get('Size')), 'paper': text(r.get('Related paper')),
         'text': {'en': text(r.get('Description (English)')), 'ur': text(r.get('Description (Urdu)'))},
         'story': {'en': text(r.get('His story (English)')), 'ur': text(r.get('His story (Urdu)'))},
-        'tour': text(r.get('In the tour?')).lower() == 'yes',
+        'star': text(r.get('Star piece?')).lower() == 'yes',
         'placeholder': text(r.get('Private notes')).upper() == 'PLACEHOLDER',
         'photos': []})
 for sid in photos.keys() - seen:

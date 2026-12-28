@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/museum.css?v=20261228">
+  <link rel="stylesheet" href="assets/museum.css?v=20261228-2">
 </head>
 <body>
   <!-- Samples come from assets/museum/samples.json, made by tools/build_museum.py. -->
@@ -32,18 +32,26 @@
         <h1 data-t="title">The stones he brought home</h1>
         <p data-t="intro">Rocks, minerals and fossils collected across Pakistan by Dr. Abdur Rauf Nizami.</p>
         <p class="hall-actions">
-          <a class="btn" href="#journey" data-t="begin">Begin the journey</a>
+          <a class="btn" href="#atlas" data-t="begin">Explore the map</a>
           <a class="btn quiet" href="#explore" data-t="browse">Browse the collection</a>
         </p>
         <p class="proto" id="proto" hidden data-t="proto">Prototype. The samples shown are drawn placeholders, not pieces from the collection.</p>
       </div>
     </section>
 
-    <section class="journey" id="journey" aria-label="Journey through time">
+    <section class="atlas" id="atlas" data-view="whole" aria-label="Map of the collection">
       <div class="stage" id="stage">
-        <div class="map" id="tour-map" aria-hidden="true"></div>
-        <svg class="thread" aria-hidden="true"><line id="thread"/></svg>
-        <div id="tour"></div>
+        <div class="map" id="world"></div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="atlas-intro">
+          <h2 data-t="places">Choose a place</h2>
+          <p data-t="placesHint">Each spot is an area where he collected. Click one to see what it holds.</p>
+        </div>
+        <svg class="threads" id="threads" aria-hidden="true"></svg>
+        <div class="ring" id="ring"></div>
+        <div class="front" id="front"></div>
+        <div class="steps" id="steps"></div>
+        <a class="onward" href="#explore"><span data-t="onward">The collection</span> <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -85,6 +93,6 @@
   </dialog>
 
   <noscript><p class="nojs">The museum needs JavaScript to run.</p></noscript>
-  <script type="module" src="assets/museum.js?v=20261228"></script>
+  <script type="module" src="assets/museum.js?v=20261228-2"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Virtual museum. Everything shown comes from assets/museum/samples.json, so a new
-// sample appears in the journey, on the map and on the timeline by itself.
+// sample appears on the map, on the timeline and in the collection by itself.
 const DIR = 'assets/museum/';
 const get = async (f) => { const r = await fetch(DIR + f, { cache: 'no-cache' }); if (!r.ok) throw new Error(f); return r.json(); };
 const [data, geo] = await Promise.all([get('samples.json'), get('map.json')]);
@@ -8,15 +8,14 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
-const smooth = (t) => t * t * (3 - 2 * t);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 860px)');
 
 // Colours of the International Chronostratigraphic Chart, in the order of the Ages sheet
 const COLOURS = ['#f0637f', '#7fa056', '#009e7a', '#b3e1b6', '#cb8c37', '#67a599', '#f04028', '#a04bb3', '#34b2c9', '#7fc64e', '#fd9a52', '#ffe619', '#f9f97f'];
 const WORDS = {
-  en: { title: 'The stones he brought home', intro: 'Rocks, minerals and fossils collected across Pakistan by Dr. Abdur Rauf Nizami.', begin: 'Begin the journey', browse: 'Browse the collection', proto: 'Prototype. The samples shown are drawn placeholders, not pieces from the collection.', collection: 'The collection', hint: 'Choose an area on the map, or an age on the timeline below.', search: 'Search', reset: 'Show all', more: 'Look closer', Rock: 'Rocks', Mineral: 'Minerals', Fossil: 'Fossils', of: (n, t) => n === t ? `${t} sample${t === 1 ? '' : 's'}` : `${n} of ${t} samples`, none: 'No samples match. Try another area or age.', my: 'million years', area: 'Found in', age: 'Age', formation: 'Rock formation', collected: 'Collected', size: 'Size', number: 'Sample no.', paper: 'His paper', tag: 'Placeholder, not a piece from the collection', zoom: 'Zoom in or out' },
-  ur: { title: 'پتھر جو وہ گھر لائے', intro: 'ڈاکٹر عبدالرؤف نظامی کے پاکستان بھر سے جمع کیے ہوئے پتھر، معدنیات اور فوسل۔', begin: 'سفر شروع کریں', browse: 'مجموعہ دیکھیں', proto: 'آزمائشی نمونہ۔ یہاں دکھائے گئے پتھر عارضی خاکے ہیں، اصل مجموعے کا حصہ نہیں۔', collection: 'مجموعہ', hint: 'نقشے پر علاقہ یا نیچے وقت کی پٹی پر دور منتخب کریں۔', search: 'تلاش', reset: 'سب دکھائیں', more: 'قریب سے دیکھیں', Rock: 'چٹانیں', Mineral: 'معدنیات', Fossil: 'فوسل', of: (n, t) => n === t ? `${t} نمونے` : `${t} میں سے ${n} نمونے`, none: 'کوئی نمونہ نہیں ملا۔ دوسرا علاقہ یا دور منتخب کریں۔', my: 'ملین سال', area: 'علاقہ', age: 'دور', formation: 'چٹانی فارمیشن', collected: 'کب جمع کیا', size: 'سائز', number: 'نمونہ نمبر', paper: 'ان کا مقالہ', tag: 'عارضی خاکہ، اصل مجموعے کا حصہ نہیں', zoom: 'بڑا یا چھوٹا کریں' },
+  en: { title: 'The stones he brought home', intro: 'Rocks, minerals and fossils collected across Pakistan by Dr. Abdur Rauf Nizami.', begin: 'Explore the map', places: 'Choose a place', placesHint: 'Each spot is an area where he collected. Click one to see what it holds.', onward: 'The collection', whole: 'Whole map', all: (n, a) => `All ${n} from ${a}`, seeAll: 'See these in the collection', allAges: 'Show all ages', only: (a) => `Only ${a} samples`, tapAge: 'Tap a colour to choose an age', prev: 'Previous', next: 'Next', browse: 'Browse the collection', proto: 'Prototype. The samples shown are drawn placeholders, not pieces from the collection.', collection: 'The collection', hint: 'Choose an area on the map, or an age on the timeline below.', search: 'Search', reset: 'Show all', more: 'Look closer', Rock: 'Rocks', Mineral: 'Minerals', Fossil: 'Fossils', of: (n, t) => n === t ? `${t} sample${t === 1 ? '' : 's'}` : `${n} of ${t} samples`, none: 'No samples match. Try another area or age.', my: 'million years', area: 'Found in', age: 'Age', formation: 'Rock formation', collected: 'Collected', size: 'Size', number: 'Sample no.', paper: 'His paper', tag: 'Placeholder, not a piece from the collection', zoom: 'Zoom in or out' },
+  ur: { title: 'پتھر جو وہ گھر لائے', intro: 'ڈاکٹر عبدالرؤف نظامی کے پاکستان بھر سے جمع کیے ہوئے پتھر، معدنیات اور فوسل۔', begin: 'نقشہ دیکھیں', places: 'علاقہ منتخب کریں', placesHint: 'ہر نقطہ ایک علاقہ ہے جہاں سے انہوں نے نمونے جمع کیے۔ دیکھنے کے لیے کلک کریں۔', onward: 'مجموعہ', whole: 'پورا نقشہ', all: (n, a) => `${a} کے تمام ${n} نمونے`, seeAll: 'یہ نمونے مجموعے میں دیکھیں', allAges: 'تمام ادوار دکھائیں', only: (a) => `صرف ${a} کے نمونے`, tapAge: 'دور چننے کے لیے کسی رنگ کو چھوئیں', prev: 'پچھلا', next: 'اگلا', browse: 'مجموعہ دیکھیں', proto: 'آزمائشی نمونہ۔ یہاں دکھائے گئے پتھر عارضی خاکے ہیں، اصل مجموعے کا حصہ نہیں۔', collection: 'مجموعہ', hint: 'نقشے پر علاقہ یا نیچے وقت کی پٹی پر دور منتخب کریں۔', search: 'تلاش', reset: 'سب دکھائیں', more: 'قریب سے دیکھیں', Rock: 'چٹانیں', Mineral: 'معدنیات', Fossil: 'فوسل', of: (n, t) => n === t ? `${t} نمونے` : `${t} میں سے ${n} نمونے`, none: 'کوئی نمونہ نہیں ملا۔ دوسرا علاقہ یا دور منتخب کریں۔', my: 'ملین سال', area: 'علاقہ', age: 'دور', formation: 'چٹانی فارمیشن', collected: 'کب جمع کیا', size: 'سائز', number: 'نمونہ نمبر', paper: 'ان کا مقالہ', tag: 'عارضی خاکہ، اصل مجموعے کا حصہ نہیں', zoom: 'بڑا یا چھوٹا کریں' },
 };
 
 let lang = 'en';
@@ -85,61 +84,105 @@ class MapView {
   }
 }
 
-/* ---------- Journey: position depends only on scroll, so it also runs backwards ---------- */
-const chosen = samples.filter((s) => s.tour);
-const tour = chosen.length ? chosen : samples.slice(0, 10);
-const journey = $('journey'), tourMap = new MapView($('tour-map'));
-journey.style.height = `${tour.length * 170 + 100}vh`;
-const dot = document.createElement('i'); dot.className = 'dot'; tourMap.el.append(dot);
-let stops = [], shown = -1, eased = null;
-
-function drawTour() {
-  $('tour').innerHTML = tour.map((s) => `<article class="stop"><button type="button" class="piece" data-open="${s.id}"><img src="${pic(s)}" alt="${esc(pick(s.name)[0])}" loading="lazy"></button>
-    <div class="words"><div>${tag('h2', s.name)}${second(s)}<p class="where" lang="${lang}">${esc(where(s))}, ${s.ma} ${w('my')}</p>${tag('p', s.text)}<button type="button" data-open="${s.id}" lang="${lang}">${w('more')}</button></div></div></article>`).join('');
-  stops = [...$('tour').children].map((el) => ({ el, piece: el.querySelector('.piece'), words: el.querySelector('.words') }));
-  shown = -1; eased = null;
+function addPins(view, kind) {
+  view.pins.forEach((p) => p.el.remove());
+  view.pins = Object.values(areaOf).map((a) => {
+    const el = document.createElement('button'); el.type = 'button'; el.className = `pin ${kind}`; el.dataset[kind] = a.en;
+    el.innerHTML = `<b></b>${tag('span', a)}`; if (kind === 'spot') el.lastChild.insertAdjacentHTML('beforeend', ' <em></em>');
+    view.el.append(el);
+    return { el, x: a.x, y: a.y, a };
+  });
+  if (view.at) view.set(view.at);
 }
 
-function journeyFrame() {
-  const box = journey.getBoundingClientRect(), vh = $('stage').clientHeight, vw = $('stage').clientWidth;
-  const target = clamp(-box.top / (box.height - vh)) * tour.length;
-  if (eased === null || still.matches || Math.abs(target - eased) > 1.6) eased = target;
-  eased = Math.abs(target - eased) < .0005 ? target : mix(eased, target, .14);
-  const i = Math.min(tour.length - 1, Math.floor(eased)), last = i === tour.length - 1;
-  const f = still.matches ? .75 : eased - i, s = tour[i], small = narrow.matches;
-  const pin = small ? [.5, .2] : [.2, .5], spot = small ? [.5, .4] : [.46, .48];
+/* ---------- The map room: whole map -> an area's samples -> one sample in front ---------- */
+const PER_PAGE = 6;
+const atlas = $('atlas'), world = new MapView($('world'));
+let here = '', front = null, page = 0;
+const inArea = (en) => samples.filter((s) => s.area === en && (!want.age || s.age === want.age)).sort((a, b) => b.star - a.star);
+const worldCam = () => {
+  const small = narrow.matches, a = areaOf[here], all = world.fit(small ? 1 : .98);
+  if (!a) return { ...all, ax: small ? .5 : .56, ay: small ? .56 : .5 };
+  return { x: a.x, y: a.y, z: Math.max(small ? .95 : 1.3, all.z * 2), ax: front && !small ? .2 : .5, ay: small ? (front ? .16 : .34) : .5 };
+};
+const spotAt = () => { const c = worldCam(), r = $('stage').getBoundingClientRect(); return { x: r.left + c.ax * r.width, y: r.top + c.ay * r.height }; };
+const EASE = 'cubic-bezier(.2,.7,.2,1)';
 
-  // Camera: glide from the previous place, rising a little on long trips
-  const view = (n) => { if (n < 0) { const c = tourMap.fit(); return small ? { ...c, ay: .36 } : { ...c, ax: .4 }; } const a = areaOf[tour[n].area]; return { x: a.x, y: a.y, z: small ? 1 : 1.35, ax: pin[0], ay: pin[1] }; };
-  const A = view(i - 1), B = view(i), e = smooth(clamp(f / .32)), c = {};
-  for (const k in A) c[k] = mix(A[k], B[k], e);
-  c.z *= 1 - Math.min(.45, Math.hypot(A.x - B.x, A.y - B.y) / 1500) * Math.sin(Math.PI * e) * (i ? 1 : 0);
-  const at = tourMap.set(c)(areaOf[s.area]);
+// from: where a sample flies in from ('spot', an element's box, or nothing for a simple fade)
+function room(change = {}, from) {
+  const before = here;
+  if ('here' in change) { here = change.here; front = null; page = 0; }
+  if ('front' in change) front = change.front;
+  if ('page' in change) page = change.page;
+  let group = here ? inArea(here) : [];
+  if (here && !group.length) { here = ''; front = null; group = []; }
+  if (front && !group.includes(front)) front = null;
+  if (group.length === 1) front ??= group[0];
+  const small = narrow.matches, arriving = here && here !== before, wait = arriving ? 520 : 0;
+  atlas.dataset.view = front ? 'front' : here ? 'area' : 'whole';
+  if (front) document.documentElement.style.setProperty('--age', ageOf[front.age].colour);
 
-  const land = smooth(clamp((f - .2) / .1)), rise = smooth(clamp((f - .3) / .24)), read = smooth(clamp((f - .5) / .1));
-  const gone = last ? 0 : smooth(clamp((f - .9) / .1));
-  dot.style.transform = `translate(${at.x}px,${at.y - (1 - land) * 70}px) scale(${land})`;
-  if (i !== shown) {
-    stops.forEach((x, n) => x.el.classList.toggle('on', n === i));
-    document.documentElement.style.setProperty('--age', ageOf[s.age].colour); shown = i;
+  for (const { el, a } of world.pins) {
+    const n = inArea(a.en).length, away = here && here !== a.en;
+    el.querySelector('em').textContent = n; el.hidden = !n; el.inert = Boolean(here); el.classList.toggle('away', Boolean(away));
+    el.setAttribute('aria-label', `${pick(a)[0]}, ${w('of')(n, n)}`);
   }
-  const { piece, words } = stops[i], half = piece.offsetWidth / 2;
-  const px = mix(at.x, spot[0] * vw, rise), py = mix(at.y, spot[1] * vh, rise) - gone * 60;
-  piece.style.transform = `translate(${px - half}px,${py - half}px) scale(${mix(.03, 1, rise)}) rotate(${(1 - rise) * -50}deg)`;
-  piece.style.opacity = clamp(rise * 5) * (1 - gone);
-  words.style.opacity = read * (1 - gone); words.style.transform = `translateY(${(1 - read) * 34 - gone * 30}px)`;
-  words.style.pointerEvents = piece.style.pointerEvents = read > .5 && gone < .5 ? '' : 'none';
-  const line = $('thread'); [['x1', at.x], ['y1', at.y], ['x2', px], ['y2', py]].forEach(([k, v]) => line.setAttribute(k, v));
-  line.style.opacity = clamp(rise * 3) * (1 - gone) * .9;
-  mark(i ? mix(rulerAt(tour[i - 1]), rulerAt(s), e) : rulerAt(s), s.age);
+  world.fly(worldCam(), 1300);
+
+  // Samples of the area, settled round the spot (a row to swipe on phones)
+  const pages = Math.ceil(group.length / PER_PAGE), some = small ? group : group.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+  const ring = here && !front ? some : [];
+  const turn = ring.length === 4 ? 45 : 0, stage = $('stage').getBoundingClientRect(), lines = [];
+  $('ring').innerHTML = ring.map((s, k) => {
+    const t = (180 + turn + k * 360 / ring.length) * Math.PI / 180, x = 50 + Math.cos(t) * 31, y = 50 + Math.sin(t) * (ring.length < 3 ? 0 : 27);
+    lines.push([x, y]);
+    return `<button type="button" class="chip-piece" data-piece="${s.id}" style="left:${x}%;top:${y}%"><img src="${pic(s, true)}" alt="" width="480" height="480">${tag('strong', s.name)}</button>`;
+  }).join('');
+  $('ring').scrollLeft = 0;
+  $('threads').innerHTML = small ? '' : lines.map(([x, y]) => `<line x1="50%" y1="50%" x2="${x}%" y2="${y}%"/>`).join('');
+
+  // One sample in front, with its story
+  const k = group.indexOf(front), many = group.length > 1;
+  $('front').innerHTML = front ? `<button type="button" class="piece" data-open="${front.id}"><img src="${pic(front)}" alt="${esc(pick(front.name)[0])}"></button>
+    <div class="words">${tag('h2', front.name)}${second(front)}<p class="where" lang="${lang}">${esc(where(front))}, ${front.ma} ${w('my')}</p>${tag('p', front.text)}<button type="button" class="link" data-open="${front.id}" lang="${lang}">${w('more')}</button>
+    ${many ? `<p class="turn"><button type="button" data-step="-1" aria-label="${w('prev')}">←</button><span>${k + 1} / ${group.length}</span><button type="button" data-step="1" aria-label="${w('next')}">→</button></p>` : ''}</div>` : '';
+
+  const name = here && pick(areaOf[here])[0], btn = (id, t, cls = '') => `<button type="button" id="${id}" lang="${lang}" class="${cls}">${esc(t)}</button>`;
+  $('steps').innerHTML = [
+    here && btn('whole', w('whole'), 'main'),
+    front && many && btn('back', w('all')(group.length, name)),
+    here && !front && !small && pages > 1 && `<span class="turn"><button type="button" data-page="-1" aria-label="${w('prev')}" ${page ? '' : 'disabled'}>←</button><span>${page * PER_PAGE + 1}–${page * PER_PAGE + some.length} / ${group.length}</span><button type="button" data-page="1" aria-label="${w('next')}" ${page < pages - 1 ? '' : 'disabled'}>→</button></span>`,
+    here && !front && btn('see-all', w('seeAll')),
+    want.age && `<span class="only" lang="${lang}">${esc(w('only')(pick(ageOf[want.age])[0]))}</span>`, want.age && btn('all-ages', w('allAges')),
+  ].filter(Boolean).join('');
+  drawCells(); mark(front ? rulerAt(front) : null, front?.age || want.age);
+  if (still.matches || !from) return;
+
+  const spot = spotAt();
+  [...$('ring').children].forEach((el, n) => {
+    const r = el.getBoundingClientRect();
+    el.animate([{ transform: `translate(${spot.x - r.left - r.width / 2}px,${spot.y - r.top - r.height / 2}px) scale(.05) rotate(-40deg)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'none' }], { duration: 950, delay: wait + n * 80, easing: EASE, fill: 'backwards' });
+  });
+  $('threads').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: wait + 700, fill: 'backwards' });
+  const piece = $('front').querySelector('.piece'); if (!piece) return;
+  const r = piece.getBoundingClientRect(), o = from === 'spot' ? { left: spot.x, top: spot.y, width: r.width * .05, height: 0 } : from;
+  const start = from === 'step' ? { transform: 'scale(.86)', opacity: 0 } : { transform: `translate(${o.left + o.width / 2 - r.left - r.width / 2}px,${o.top + o.height / 2 - r.top - r.height / 2}px) scale(${o.width / r.width})`, opacity: from === 'spot' ? 0 : 1 };
+  piece.animate([start, { transform: 'none', opacity: 1 }], { duration: from === 'step' ? 420 : 900, delay: wait, easing: EASE, fill: 'backwards' });
+  $('front').querySelector('.words').animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: wait + (from === 'step' ? 80 : 420), easing: 'ease-out', fill: 'backwards' });
 }
+const focus = (sel) => atlas.querySelector(sel)?.focus({ preventScroll: true });
+function stepBack() {
+  if (front && inArea(here).length > 1) { const id = front.id; room({ front: null }, 'spot'); (atlas.querySelector(`[data-piece="${id}"]`) || atlas.querySelector('[data-piece]'))?.focus({ preventScroll: true }); }
+  else if (here) { const a = here; room({ here: '' }); focus(`[data-spot="${a}"]`); }
+}
+const settle = () => { if (Math.abs(atlas.getBoundingClientRect().top) > 4) atlas.scrollIntoView(); };
 
 /* ---------- Time ruler ---------- */
 let markAt = null;
 function mark(pos, name) {
   const m = $('marker'); m.style.opacity = pos === null ? 0 : 1;
   if (pos !== null) m.style.transform = `translateX(${pos / ages.length * $('cells').clientWidth}px)`;
-  const label = name ? pick(ageOf[name])[0] : '';
+  const label = name ? pick(ageOf[name])[0] : w('tapAge');
   if (label !== markAt) { $('ruler-now').textContent = markAt = label; $('ruler-now').lang = lang; }
 }
 
@@ -149,17 +192,8 @@ const plain = (s) => s.normalize('NFKD').toLowerCase();
 const text = Object.fromEntries(samples.map((s) => [s.id, plain([s.id, s.type, s.name.en, s.name.ur, s.area, areaOf[s.area].ur, s.age, ageOf[s.age].ur, s.formation, s.text.en, s.text.ur].join(' '))]));
 const fits = (s, skip) => ['type', 'area', 'age'].every((k) => k === skip || !want[k] || s[k] === want[k]) && plain(want.q).split(/\s+/).every((t) => text[s.id].includes(t));
 const map = new MapView($('map'));
-let list = samples;
+let list = samples, place = 'atlas';
 
-function drawPins() {
-  map.pins.forEach((p) => p.el.remove());
-  map.pins = Object.values(areaOf).map((a) => {
-    const el = document.createElement('button'); el.type = 'button'; el.className = 'pin'; el.dataset.area = a.en;
-    el.innerHTML = `<b></b>${tag('span', a)}`; map.el.append(el);
-    return { el, x: a.x, y: a.y, a };
-  });
-  if (map.at) map.set(map.at);
-}
 const camera = () => { const a = areaOf[want.area]; return a ? { x: a.x, y: a.y, z: map.fit().z * 2.6, ax: .5, ay: .5 } : map.fit(); };
 
 function explore(change = {}, fan = true) {
@@ -173,14 +207,19 @@ function explore(change = {}, fan = true) {
   }
   if (moved || !map.at) map.fly(camera());
   $('types').innerHTML = ['Rock', 'Mineral', 'Fossil'].map((t) => `<button type="button" data-type="${t}" lang="${lang}" aria-pressed="${want.type === t}">${w(t)}</button>`).join('');
-  $('cells').innerHTML = ages.map((a) => {
-    const n = samples.filter((s) => s.age === a.en && fits(s, 'age')).length;
-    return `<button type="button" data-age="${a.en}" lang="${pick(a)[1]}" style="--c:${a.colour}" ${n || want.age === a.en ? '' : 'disabled'} aria-pressed="${want.age === a.en}" aria-label="${esc(pick(a)[0])}, ${a.from}–${a.to} ${w('my')}, ${w('of')(n, n)}">${esc(pick(a)[0])}<em>${n || ''}</em></button>`;
-  }).join('');
+  drawCells();
   $('count').textContent = list.length ? w('of')(list.length, samples.length) : w('none'); $('count').lang = lang;
   $('reset').hidden = !Object.values(want).some(Boolean);
   $('cards').innerHTML = list.map((s) => `<li><button type="button" class="card" data-open="${s.id}" data-in="${esc(s.area)}"><span class="pic"><img src="${pic(s, true)}" alt="" width="480" height="480" loading="lazy"></span>${tag('strong', s.name)}<small lang="${lang}"><i style="--c:${ageOf[s.age].colour}"></i>${esc(where(s))}</small></button></li>`).join('');
   if (fan && !still.matches) fanOut();
+}
+
+// Ages that can be chosen: in the map room, those of the area in view; below, those matching the other filters
+function drawCells() {
+  $('cells').innerHTML = ages.map((a) => {
+    const n = samples.filter((s) => s.age === a.en && (place === 'atlas' ? !here || s.area === here : fits(s, 'age'))).length;
+    return `<button type="button" data-age="${a.en}" lang="${pick(a)[1]}" style="--c:${a.colour}" ${n || want.age === a.en ? '' : 'disabled'} aria-pressed="${want.age === a.en}" aria-label="${esc(pick(a)[0])}, ${a.from}–${a.to} ${w('my')}, ${w('of')(n, n)}">${esc(pick(a)[0])}<em>${n || ''}</em></button>`;
+  }).join('');
 }
 
 // Cards fly out of the chosen pin (or simply rise when no area is chosen)
@@ -205,9 +244,11 @@ function photo(n) {
   img.src = pic(s, false, n); img.width = p.w; img.height = p.h; img.alt = pick(s.name)[0];
   [...$('thumbs').children].forEach((b, k) => b.setAttribute('aria-pressed', k === n));
 }
-function show(id, from) {
+let around = null;
+function show(id, from, set) {
   const s = open = byId[id]; if (!s) return;
-  const group = list.includes(s) ? list : samples, k = group.indexOf(s);
+  if (!view.open) around = set || list;
+  const group = around.includes(s) ? around : samples, k = group.indexOf(s);
   $('prev').dataset.to = group[(k - 1 + group.length) % group.length].id; $('next').dataset.to = group[(k + 1) % group.length].id;
   $('thumbs').innerHTML = s.photos.length > 1 ? s.photos.map((p, n) => `<button type="button" data-n="${n}" aria-label="Photo ${n + 1}"><img src="${pic(s, true, n)}" alt=""></button>`).join('') : '';
   const row = (k2, v) => (v ? `<dt>${w(k2)}</dt><dd>${v}</dd>` : '');
@@ -234,35 +275,46 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.lang) { lang = d.lang; try { localStorage.setItem('museum-lang', lang); } catch { /* storage blocked */ } speak(); }
-  else if (d.open) show(d.open, b.querySelector('img'));
+  else if (d.spot) { settle(); room({ here: d.spot }, 'spot'); focus('[data-piece], .piece'); }
+  else if (d.piece) { room({ front: byId[d.piece] }, b.querySelector('img').getBoundingClientRect()); focus('.piece'); }
+  else if (d.step) { const g = inArea(here), k = g.indexOf(front); room({ front: g[(k + +d.step + g.length) % g.length] }, 'step'); focus(`[data-step="${d.step}"]`); }
+  else if (d.page) { room({ page: page + +d.page }, 'spot'); focus(`[data-page="${d.page}"]:enabled, [data-page]:enabled`); }
+  else if (b.id === 'back') stepBack();
+  else if (b.id === 'whole') { const a = here; room({ here: '' }); focus(`[data-spot="${a}"]`); }
+  else if (b.id === 'see-all') { $('q').value = ''; explore({ type: '', q: '', area: here }, false); toExplore(); }
+  else if (b.id === 'all-ages') { explore({ age: '' }, false); room({}, 'step'); }
+  else if (d.open) show(d.open, b.querySelector('img'), atlas.contains(b) ? inArea(here) : null);
   else if (d.area) explore({ area: want.area === d.area ? '' : d.area });
   else if (d.type) { explore({ type: want.type === d.type ? '' : d.type }); $('types').querySelector(`[data-type="${d.type}"]`).focus(); }
-  else if (d.age) { explore({ age: want.age === d.age ? '' : d.age }); $('cells').querySelector(`[data-age="${d.age}"]`).focus({ preventScroll: true }); toExplore(); }
+  else if (d.age) { explore({ age: want.age === d.age ? '' : d.age }, place === 'explore'); room({}, 'step'); $('cells').querySelector(`[data-age="${d.age}"]`).focus({ preventScroll: true }); if (place === 'explore') toExplore(); }
   else if (d.to) show(d.to);
   else if (d.n) photo(+d.n);
-  else if (d.goto) { const s = open; view.close(); $('q').value = ''; explore({ type: '', q: '', area: '', age: '', [d.goto]: s[d.goto] }); toExplore(); }
-  else if (b.id === 'reset') { $('q').value = ''; explore({ type: '', area: '', age: '', q: '' }); $('q').focus({ preventScroll: true }); }
+  else if (d.goto) { const s = open; view.close(); $('q').value = ''; explore({ type: '', q: '', area: '', age: '', [d.goto]: s[d.goto] }); room(); toExplore(); }
+  else if (b.id === 'reset') { $('q').value = ''; explore({ type: '', area: '', age: '', q: '' }); room(); $('q').focus({ preventScroll: true }); }
   else if (b.id === 'close') view.close();
 });
+$('stage').addEventListener('click', (e) => { if (here && !e.target.closest('button, a, .words')) stepBack(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !view.open && here && place === 'atlas') stepBack(); });
 $('q').addEventListener('input', (e) => explore({ q: e.target.value }, false));
 for (const [type, on] of [['pointerover', true], ['pointerout', false]]) $('cards').addEventListener(type, (e) => { const a = e.target.closest('.card')?.dataset.in; map.pins.find((p) => p.a.en === a)?.el.classList.toggle('hot', on); });
 
 function speak() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = w(el.dataset.t); el.lang = lang; });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  $('q').placeholder = w('search'); $('q').lang = lang; document.fonts?.ready.then(() => { map.pins.forEach((p) => { p.w = null; }); if (map.at) map.set(map.at); });
-  markAt = null; drawTour(); drawPins(); explore({}, false);
+  $('q').placeholder = w('search'); $('q').lang = lang; document.fonts?.ready.then(() => { [map, world].forEach((m) => { m.pins.forEach((p) => { p.w = null; }); if (m.at) m.set(m.at); }); });
+  markAt = null; addPins(world, 'spot'); addPins(map, 'area'); explore({}, false); room();
 }
 
 /* ---------- Start ---------- */
-$('hall-piece').src = pic(tour[tour.length >> 1]);
+const stars = samples.filter((s) => s.star);
+$('hall-piece').src = pic((stars.length ? stars : samples)[(stars.length || samples.length) >> 1]);
 $('proto').hidden = !samples.some((s) => s.placeholder);
 speak();
 if (location.hash.length === 5) show(location.hash.slice(1));
-addEventListener('resize', () => map.set(camera()));
-(function frame() {
-  const j = journey.getBoundingClientRect(), h = innerHeight, inside = j.top < h && j.bottom > h * .5;
-  $('ruler').classList.toggle('show', j.top < h * .5);
-  if (inside) journeyFrame(); else { eased = null; mark(null, want.age); }
-  requestAnimationFrame(frame);
-})();
+addEventListener('resize', () => { map.set(camera()); world.fly(worldCam(), 0); });
+const onScroll = () => {
+  const r = atlas.getBoundingClientRect(), now = r.bottom > innerHeight * .5 ? 'atlas' : 'explore';
+  $('ruler').classList.toggle('show', r.top < innerHeight * .5);
+  if (now !== place) { place = now; drawCells(); mark(now === 'atlas' && front ? rulerAt(front) : null, (now === 'atlas' && front?.age) || want.age); }
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
