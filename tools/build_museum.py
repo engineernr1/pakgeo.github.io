@@ -142,6 +142,9 @@ for r in rows(wb['Samples']):
 for sid in photos.keys() - seen:
     problems.append(f'Photos for {sid} have no row in the workbook.')
 
+if not samples:
+    sys.exit('No sample is ready yet, so the website files were left as they are.\n' + '\n'.join('  - ' + i for i in problems + notes))
+
 IMG.mkdir(parents=True, exist_ok=True)
 CUTS.mkdir(exist_ok=True)
 plain = CUTS / 'keep-original.txt'

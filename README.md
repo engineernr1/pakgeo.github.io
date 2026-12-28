@@ -23,6 +23,7 @@ hosted on GitHub Pages.
 | `museum.html`, `assets/museum*` | The virtual museum, its styles, script, map and samples |
 | `assets/museum-door.js` | The moving museum entrance on the home page |
 | `tools/build_museum.py` | Turns the museum workbook and photos into website files |
+| `tools/museum/` | Setup for a new computer, the blank form, placeholders and helper scripts |
 | `sitemap.xml`, `robots.txt` | Help search engines find the site |
 | `CNAME` | Custom domain for GitHub Pages |
 
@@ -94,6 +95,11 @@ outside this repository.
    the notes at the top of the script say what it needs.
 4. Look at `cutouts/_check.png` (before and after). The script explains how to
    correct a cut-out or use the plain photo instead.
+
+On a new computer, first run `python tools/museum/setup.py`. It makes the folder with
+the form and the photos folder, and downloads what step 3 needs. The same folder of
+scripts holds the blank form, the placeholder samples, and the scripts that made the
+form, the map and the placeholder drawings.
 
 The map and the collection show the cut-outs; "Look closer" shows the real photo.
 

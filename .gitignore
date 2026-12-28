@@ -1,0 +1,9 @@
+# Kept outside this public repository: the filled form (it has private columns),
+# original photos, and the background-removal model.
+samples.xlsx
+!tools/museum/placeholders/samples.xlsx
+cutouts/
+museum-tools/
+*.onnx
+~$*
+__pycache__/
