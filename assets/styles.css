@@ -793,6 +793,7 @@ button { font: inherit; color: inherit; }
   .fieldmap { height: min(clamp(440px, 84vh, 720px), 56vw); border-top: 0; }
 }
 .fieldmap-cover { fill: var(--surface); }
+.fieldmap-line { stroke: #5e1d0d; }
 .fieldmap.leaflet-container { background: var(--sand); }
 .fieldmap-fallback { display: grid; place-items: center; height: 100%; color: var(--muted); padding: 1rem; text-align: center; }
 .fieldmap .leaflet-popup-content { font-family: var(--font-body); font-size: .9rem; line-height: 1.5; }
@@ -801,6 +802,7 @@ button { font: inherit; color: inherit; }
 .fieldmap .urdu-link { font-family: var(--font-urdu); font-size: 1.05rem; line-height: 2; }
 @media (prefers-color-scheme: dark) {
   .fieldmap .leaflet-tile-pane { filter: brightness(.8) saturate(.85); }
+  .fieldmap .fieldmap-line { stroke: #f3c9a8; }
 }
 
 /* About: research areas */

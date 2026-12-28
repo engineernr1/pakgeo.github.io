@@ -133,12 +133,17 @@
       attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
     }).addTo(map);
 
-    // Everything outside Pakistan is covered, so only the country itself shows.
+    // Pakistan stays sharp; the land and sea around it fade out just past the outline.
     if (rings) {
       const world = [[-85, -360], [-85, 360], [85, 360], [85, -360]];
       const cover = { renderer: L.svg({ padding: 1 }), interactive: false, stroke: false, fillOpacity: 1, className: 'fieldmap-cover' };
+      // Blur the cover, then keep only the outer half of the blur: nothing fades inside
+      el.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="fieldmap-fade" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="${Math.min(44, Math.max(16, el.clientWidth * .055))}"/>
+        <feComponentTransfer><feFuncA type="linear" slope="1.8" intercept="-.55"/></feComponentTransfer>
+        <feComposite in2="SourceAlpha" operator="in"/></filter></svg>`);
       L.polygon([world, ...rings], cover).addTo(map);
-      L.polygon(rings, { color: '#b5543a', weight: 2, fill: false, interactive: false }).addTo(map);
+      L.polygon(rings, { color: '#b5543a', weight: 2.5, fill: false, interactive: false, className: 'fieldmap-line' }).addTo(map);
     }
 
     // Urdu article titles are written once, in the Articles section of index.html.
@@ -171,7 +176,7 @@
     const bounds = rings ? L.latLngBounds(rings.flat()) : L.featureGroup(markers).getBounds();
     const fit = () => {
       home = null; map.invalidateSize(); map.setMinZoom(0);
-      map.fitBounds(bounds, { padding: rings ? [14, 14] : [30, 30], animate: false });
+      map.fitBounds(bounds, { padding: rings ? Array(2).fill(Math.min(38, el.clientWidth * .05)) : [30, 30], animate: false });
       map.setMinZoom(map.getZoom());
       home = map.getCenter(); settle();
     };
@@ -195,6 +200,7 @@
     map.on('zoomend moveend', settle).on('popupclose', () => setTimeout(settle, 300))
       .on('dragend', stayInside);
     fit();
+    el.querySelector('.fieldmap-cover')?.setAttribute('filter', 'url(#fieldmap-fade)');   // drawn only once the map has a position
     let width = el.clientWidth;                            // refit when the page layout settles or changes
     new ResizeObserver(() => { if (el.clientWidth !== width) { width = el.clientWidth; fit(); } }).observe(el);
 
