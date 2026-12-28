@@ -11,7 +11,7 @@ hosted on GitHub Pages.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The home page: intro, Books, Research, Articles, Gallery, About & Contact |
+| `index.html` | The home page: intro, Books, Research, Articles, Museum, About & Contact |
 | `book1.html` | The online reader for books and articles: `book1.html?pdf_type=<type>&file=<pdf name>`. Opens only files that `index.html` links to |
 | `404.html` | Shown by GitHub Pages for any missing URL |
 | `assets/styles.css` | All styles. Colours and fonts are set at the top in `:root` |
@@ -20,6 +20,8 @@ hosted on GitHub Pages.
 | `assets/books/urdu/` | Book PDFs |
 | `assets/articles/urdu/` | Article PDFs |
 | `assets/images/` | Portrait (`hero1.jpg`) and book covers (`image_<book>.jpg`) |
+| `museum.html`, `assets/museum*` | The virtual museum, its styles, script, map and samples |
+| `tools/build_museum.py` | Turns the museum workbook and photos into website files |
 | `sitemap.xml`, `robots.txt` | Help search engines find the site |
 | `CNAME` | Custom domain for GitHub Pages |
 
@@ -75,12 +77,27 @@ To add one, copy a `<li>` in `.video-list` and change `data-video` to the video'
 ID (the part after `watch?v=` in its link), along with the title. Nothing is
 loaded from YouTube until a visitor presses play.
 
-## Adding gallery images
+## The virtual museum
 
-The Gallery shows a "coming soon" note for now. `index.html` has a commented-out
-example of the markup. Put images in `assets/gallery/`, along with a smaller
-thumbnail of each (about 600 px wide), then replace the `.empty-state` box with
-the example. Clicking a thumbnail opens the full image.
+`museum.html` shows whatever is in `assets/museum/samples.json`. Never edit that
+file by hand: it is made from an Excel workbook and a folder of photos, both kept
+outside this repository.
+
+1. In `samples.xlsx`, fill one row per sample (S001, S002 ...). The first sheet
+   explains how. Set "Show on website?" to Yes.
+2. Put the photos in the `photos` folder next to it: `S001-1.jpg` (main),
+   `S001-2.jpg`, `S001-3.jpg` (more views) and `S001-scale.jpg` (with a ruler).
+3. Run `python tools/build_museum.py "path/to/museum folder"` (needs
+   `pip install openpyxl pillow`). It lists anything missing or misspelt, makes
+   the web-sized photos and leaves the originals alone.
+
+Each sample then appears by itself under its area on the map and its age on the
+timeline. New areas are added on the workbook's *Areas* sheet. The columns "Exact
+place" and "Private notes" are never published.
+
+The museum shows a "Prototype" note while any sample has PLACEHOLDER in "Private
+notes". Before launch, also remove the `noindex` line in `museum.html` and add the
+page to `sitemap.xml`.
 
 ## After changing the CSS or JavaScript
 

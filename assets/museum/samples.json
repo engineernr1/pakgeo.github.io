@@ -1,0 +1,596 @@
+{
+ "areas": [
+  {
+   "en": "Salt Range",
+   "ur": "کوہستان نمک",
+   "lat": 32.65,
+   "lng": 72.6
+  },
+  {
+   "en": "Surghar Range",
+   "ur": "کوہ سرغر",
+   "lat": 32.92,
+   "lng": 71.3
+  },
+  {
+   "en": "Potwar Plateau",
+   "ur": "سطح مرتفع پوٹھوہار",
+   "lat": 33.15,
+   "lng": 72.75
+  },
+  {
+   "en": "Kashmir",
+   "ur": "کشمیر",
+   "lat": 34.4,
+   "lng": 73.9
+  },
+  {
+   "en": "Swat and Buner",
+   "ur": "سوات اور بونیر",
+   "lat": 34.55,
+   "lng": 72.45
+  },
+  {
+   "en": "Pishin and Muslim Bagh",
+   "ur": "پشین اور مسلم باغ",
+   "lat": 30.82,
+   "lng": 67.75
+  },
+  {
+   "en": "Lower Sindh",
+   "ur": "زیریں سندھ",
+   "lat": 25.3,
+   "lng": 68
+  }
+ ],
+ "ages": [
+  {
+   "en": "Precambrian",
+   "ur": "پری کیمبرین",
+   "from": 4600,
+   "to": 539
+  },
+  {
+   "en": "Cambrian",
+   "ur": "کیمبرین",
+   "from": 539,
+   "to": 487
+  },
+  {
+   "en": "Ordovician",
+   "ur": "آرڈووشین",
+   "from": 487,
+   "to": 443
+  },
+  {
+   "en": "Silurian",
+   "ur": "سلورین",
+   "from": 443,
+   "to": 420
+  },
+  {
+   "en": "Devonian",
+   "ur": "ڈیوونین",
+   "from": 420,
+   "to": 359
+  },
+  {
+   "en": "Carboniferous",
+   "ur": "کاربونی فیرس",
+   "from": 359,
+   "to": 299
+  },
+  {
+   "en": "Permian",
+   "ur": "پرمین",
+   "from": 299,
+   "to": 252
+  },
+  {
+   "en": "Triassic",
+   "ur": "ٹرائی ایسک",
+   "from": 252,
+   "to": 201
+  },
+  {
+   "en": "Jurassic",
+   "ur": "جوراسک",
+   "from": 201,
+   "to": 143
+  },
+  {
+   "en": "Cretaceous",
+   "ur": "کریٹیشیئس",
+   "from": 143,
+   "to": 66
+  },
+  {
+   "en": "Paleogene",
+   "ur": "پیلیوجین",
+   "from": 66,
+   "to": 23
+  },
+  {
+   "en": "Neogene",
+   "ur": "نیوجین",
+   "from": 23,
+   "to": 2.6
+  },
+  {
+   "en": "Quaternary",
+   "ur": "کواٹرنری",
+   "from": 2.6,
+   "to": 0
+  }
+ ],
+ "samples": [
+  {
+   "id": "S001",
+   "type": "Mineral",
+   "area": "Salt Range",
+   "age": "Precambrian",
+   "ma": 545,
+   "name": {
+    "en": "Salt crystal",
+    "ur": "نمک کی قلم"
+   },
+   "formation": "Salt Range Formation",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. Pink rock salt, left behind when an ancient shallow sea dried up.",
+    "ur": "عارضی نمونہ۔ گلابی چٹانی نمک، جو ایک قدیم کم گہرے سمندر کے خشک ہونے پر باقی رہ گیا۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S001-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S001-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "type": "Fossil",
+   "area": "Salt Range",
+   "age": "Cambrian",
+   "ma": 515,
+   "name": {
+    "en": "Trilobite",
+    "ur": "ٹرائیلوبائٹ"
+   },
+   "formation": "",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. An early sea animal with a jointed shell, distantly related to crabs and insects.",
+    "ur": "عارضی نمونہ۔ جوڑ دار خول والا ایک ابتدائی سمندری جانور، جو کیکڑوں اور کیڑوں کا دور کا رشتہ دار ہے۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S002-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S002-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "type": "Rock",
+   "area": "Swat and Buner",
+   "age": "Carboniferous",
+   "ma": 300,
+   "name": {
+    "en": "Nepheline syenite",
+    "ur": "نیفلین سائنائیٹ"
+   },
+   "formation": "",
+   "collected": "",
+   "size": "",
+   "paper": "koga-chemicals-2012",
+   "text": {
+    "en": "Placeholder sample. A pale igneous rock without quartz, used in making glass and ceramics.",
+    "ur": "عارضی نمونہ۔ کوارٹز سے خالی ہلکے رنگ کی آتشی چٹان، جو شیشہ اور سفالی اشیا بنانے میں کام آتی ہے۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S007-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S007-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S003",
+   "type": "Fossil",
+   "area": "Salt Range",
+   "age": "Permian",
+   "ma": 260,
+   "name": {
+    "en": "Brachiopod shell",
+    "ur": "بریکیوپوڈ کا خول"
+   },
+   "formation": "Wargal Limestone",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. A two-part seashell from the warm Permian sea that once covered this area.",
+    "ur": "عارضی نمونہ۔ پرمین دور کے گرم سمندر کا دو حصوں والا خول؛ یہ سمندر کبھی اس علاقے پر پھیلا ہوا تھا۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": false,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S003-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S003-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S004",
+   "type": "Fossil",
+   "area": "Salt Range",
+   "age": "Triassic",
+   "ma": 249,
+   "name": {
+    "en": "Ammonoid",
+    "ur": "ایمونائڈ"
+   },
+   "formation": "Mianwali Formation",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. A coiled shell whose owner swam in the sea soon after the greatest extinction in Earth history.",
+    "ur": "عارضی نمونہ۔ ایک بل کھایا ہوا خول، جس کا جاندار زمین کی سب سے بڑی معدومیت کے کچھ ہی بعد سمندر میں تیرتا تھا۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S004-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S004-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "type": "Rock",
+   "area": "Surghar Range",
+   "age": "Jurassic",
+   "ma": 168,
+   "name": {
+    "en": "Oolitic limestone",
+    "ur": "اولائٹی چونے کا پتھر"
+   },
+   "formation": "Samana Suk Formation",
+   "collected": "",
+   "size": "",
+   "paper": "chichali-2007",
+   "text": {
+    "en": "Placeholder sample. Limestone made of tiny round grains that rolled about in warm, shallow water.",
+    "ur": "عارضی نمونہ۔ ننھے گول دانوں سے بنا چونے کا پتھر، جو گرم اور کم گہرے پانی میں لڑھکتے رہے۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": false,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S005-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S005-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S006",
+   "type": "Fossil",
+   "area": "Salt Range",
+   "age": "Jurassic",
+   "ma": 166,
+   "name": {
+    "en": "Dinosaur footprint",
+    "ur": "ڈائنوسار کے پاؤں کا نشان"
+   },
+   "formation": "Samana Suk Formation",
+   "collected": "",
+   "size": "",
+   "paper": "dinosaur-tracks-2015",
+   "text": {
+    "en": "Placeholder sample. A three-toed footprint pressed into soft mud that later hardened into rock.",
+    "ur": "عارضی نمونہ۔ نرم کیچڑ میں بنا تین انگلیوں والا نشان، جو بعد میں سخت ہو کر چٹان بن گیا۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S006-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S006-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "type": "Mineral",
+   "area": "Pishin and Muslim Bagh",
+   "age": "Cretaceous",
+   "ma": 80,
+   "name": {
+    "en": "Chromite",
+    "ur": "کرومائیٹ"
+   },
+   "formation": "",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. A heavy black ore of chromium from a slice of ancient ocean floor.",
+    "ur": "عارضی نمونہ۔ کرومیم کی بھاری سیاہ کچ دھات، جو قدیم سمندری فرش کے ایک ٹکڑے سے ملتی ہے۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S008-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S008-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S009",
+   "type": "Fossil",
+   "area": "Salt Range",
+   "age": "Paleogene",
+   "ma": 52,
+   "name": {
+    "en": "Nummulite limestone",
+    "ur": "نمولائٹ والا چونے کا پتھر"
+   },
+   "formation": "Sakesar Limestone",
+   "collected": "",
+   "size": "",
+   "paper": "sakesar-2010",
+   "text": {
+    "en": "Placeholder sample. Limestone packed with coin-shaped shells, each built by a single-celled sea creature.",
+    "ur": "عارضی نمونہ۔ سکے جیسے خولوں سے بھرا چونے کا پتھر؛ ہر خول ایک خلیے والے سمندری جاندار نے بنایا۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": false,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S009-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S009-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S011",
+   "type": "Mineral",
+   "area": "Kashmir",
+   "age": "Neogene",
+   "ma": 16,
+   "name": {
+    "en": "Ruby in marble",
+    "ur": "سنگ مرمر میں یاقوت"
+   },
+   "formation": "",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. Red corundum crystals that grew in marble while the Himalaya was rising.",
+    "ur": "عارضی نمونہ۔ سرخ کورنڈم کی قلمیں، جو ہمالیہ کے بلند ہونے کے دوران سنگ مرمر میں بنیں۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S011-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S011-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S010",
+   "type": "Fossil",
+   "area": "Potwar Plateau",
+   "age": "Neogene",
+   "ma": 10,
+   "name": {
+    "en": "Fossil tooth",
+    "ur": "دانت کا فوسل"
+   },
+   "formation": "",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. A ridged grinding tooth of a large plant-eating mammal, from old river deposits.",
+    "ur": "عارضی نمونہ۔ ایک بڑے سبزہ خور ممالیہ کا ابھری دھاریوں والا دانت، جو قدیم دریائی ذخائر سے ملا۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": false,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S010-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S010-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "type": "Fossil",
+   "area": "Lower Sindh",
+   "age": "Neogene",
+   "ma": 8,
+   "name": {
+    "en": "Petrified wood",
+    "ur": "پتھرائی ہوئی لکڑی"
+   },
+   "formation": "",
+   "collected": "",
+   "size": "",
+   "paper": "",
+   "text": {
+    "en": "Placeholder sample. Wood in which minerals replaced the plant tissue, keeping its grain.",
+    "ur": "عارضی نمونہ۔ ایسی لکڑی جس میں معدنیات نے پودے کے ریشوں کی جگہ لے لی مگر ساخت باقی رہی۔"
+   },
+   "story": {
+    "en": "",
+    "ur": ""
+   },
+   "tour": true,
+   "placeholder": true,
+   "photos": [
+    {
+     "file": "S012-1",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    },
+    {
+     "file": "S012-2",
+     "w": 1000,
+     "h": 1000,
+     "scale": false
+    }
+   ]
+  }
+ ]
+}

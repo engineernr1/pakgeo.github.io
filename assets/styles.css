@@ -532,6 +532,44 @@ button { font: inherit; color: inherit; }
 }
 .inst-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 
+/* ===== MUSEUM ENTRANCE ===== */
+.museum-door {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(24rem, 46vw, 32rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #100e0c;
+  color: #efe6d6;
+  text-decoration: none;
+}
+.museum-door img {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: auto;
+  height: 106%;
+  max-width: none;
+  transform: translateY(-50%);
+  transition: transform 1.2s var(--ease);
+}
+.museum-door:hover img { transform: translateY(-50%) scale(1.05); }
+.museum-door-text {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 27rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.museum-door strong { font: 600 clamp(2rem, 4.5vw, 3.2rem)/1.1 var(--font-display); }
+@media (max-width: 640px) {
+  .museum-door { min-height: 33rem; }
+  .museum-door img { right: auto; left: 0; top: 0; width: 100%; height: auto; transform: none; }
+  .museum-door:hover img { transform: none; }
+}
+
 /* ===== VIDEO LECTURES ===== */
 .lectures {
   margin-top: clamp(2.5rem, 6vw, 4rem);

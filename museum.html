@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Museum — Geology of Pakistan</title>
+  <!-- Remove this line when the placeholder samples are replaced by real ones. -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Rocks, minerals and fossils from across Pakistan, collected by Dr. Abdur Rauf Nizami. Explore them by place and by geological age.">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="canonical" href="https://geologypakistan.com/museum.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2a36'/%3E%3Cpath d='M0 12 Q8 9 16 12 T32 11 V16 Q24 14 16 17 T0 16Z' fill='%23d49a3a'/%3E%3Cpath d='M0 19 Q8 16 16 20 T32 19 V24 Q24 22 16 25 T0 23Z' fill='%23b5543a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/museum.css?v=20261228">
+</head>
+<body>
+  <!-- Samples come from assets/museum/samples.json, made by tools/build_museum.py. -->
+  <header class="bar">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> Geology of Pakistan</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hall" id="hall">
+      <img class="hall-piece" id="hall-piece" alt="">
+      <div class="hall-text">
+        <h1 data-t="title">The stones he brought home</h1>
+        <p data-t="intro">Rocks, minerals and fossils collected across Pakistan by Dr. Abdur Rauf Nizami.</p>
+        <p class="hall-actions">
+          <a class="btn" href="#journey" data-t="begin">Begin the journey</a>
+          <a class="btn quiet" href="#explore" data-t="browse">Browse the collection</a>
+        </p>
+        <p class="proto" id="proto" hidden data-t="proto">Prototype. The samples shown are drawn placeholders, not pieces from the collection.</p>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-label="Journey through time">
+      <div class="stage" id="stage">
+        <div class="map" id="tour-map" aria-hidden="true"></div>
+        <svg class="thread" aria-hidden="true"><line id="thread"/></svg>
+        <div id="tour"></div>
+      </div>
+    </section>
+
+    <section class="explore" id="explore">
+      <div class="explore-map"><div class="map" id="map"></div></div>
+      <div class="explore-list">
+        <h2 data-t="collection">The collection</h2>
+        <p class="hint" data-t="hint">Choose an area on the map, or an age on the timeline below.</p>
+        <div class="tools">
+          <div class="chips" id="types" role="group" aria-label="Type"></div>
+          <label class="search"><span class="sr" data-t="search">Search</span><input id="q" type="search" autocomplete="off"></label>
+        </div>
+        <p class="status"><span id="count" aria-live="polite"></span> <button type="button" id="reset" hidden data-t="reset">Show all</button></p>
+        <ul class="cards" id="cards"></ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ruler" id="ruler" aria-label="Geological timescale">
+    <p id="ruler-now" aria-hidden="true"></p>
+    <div class="ruler-track"><div class="cells" id="cells"></div><i id="marker"></i></div>
+  </nav>
+
+  <footer class="foot">
+    <p>Map: borders from Natural Earth (Pakistan view); terrain from Mapzen Terrain Tiles (SRTM, GMTED2010, ETOPO1). Sample locations and ages are approximate.</p>
+  </footer>
+
+  <dialog class="view" id="view" aria-labelledby="view-name">
+    <div class="view-photo">
+      <button type="button" class="zoom" id="zoom"><img id="view-img" alt=""></button>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <article class="view-text" id="view-text" tabindex="-1"></article>
+    <div class="view-nav">
+      <button type="button" id="prev" aria-label="Previous sample">←</button>
+      <button type="button" id="next" aria-label="Next sample">→</button>
+      <button type="button" id="close" aria-label="Close">✕</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="nojs">The museum needs JavaScript to run.</p></noscript>
+  <script type="module" src="assets/museum.js?v=20261228"></script>
+</body>
+</html>
