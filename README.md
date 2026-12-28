@@ -21,6 +21,7 @@ hosted on GitHub Pages.
 | `assets/articles/urdu/` | Article PDFs |
 | `assets/images/` | Portrait (`hero1.jpg`) and book covers (`image_<book>.jpg`) |
 | `museum.html`, `assets/museum*` | The virtual museum, its styles, script, map and samples |
+| `assets/museum-door.js` | The moving museum entrance on the home page |
 | `tools/build_museum.py` | Turns the museum workbook and photos into website files |
 | `sitemap.xml`, `robots.txt` | Help search engines find the site |
 | `CNAME` | Custom domain for GitHub Pages |

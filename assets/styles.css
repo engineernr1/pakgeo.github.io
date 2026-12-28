@@ -544,17 +544,54 @@ button { font: inherit; color: inherit; }
   color: #efe6d6;
   text-decoration: none;
 }
-.museum-door img {
+/* The map drawing; spots and pieces are placed on it in % by museum-door.js */
+.door-map {
   position: absolute;
   right: 0;
   top: 50%;
-  width: auto;
   height: 106%;
-  max-width: none;
+  aspect-ratio: 2003 / 1590;
   transform: translateY(-50%);
-  transition: transform 1.2s var(--ease);
 }
-.museum-door:hover img { transform: translateY(-50%) scale(1.05); }
+.door-map > img, .door-map svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.door-map path { fill: none; stroke: #e3b867; stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .8; }
+.door-lines line { stroke: #ffd84d; stroke-width: 1.2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0; transition: opacity .7s; }
+.door-lines line.in { opacity: .75; }
+.door-spot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #ffd84d;
+  box-shadow: 0 0 12px #ffd84daa;
+  animation: door-blink 2.1s ease-in-out infinite;
+  transition: scale .4s var(--ease);
+}
+.door-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #ffd84d;
+  border-radius: 50%;
+  animation: door-ring 2.1s ease-out infinite;
+  animation-delay: inherit;
+}
+.door-spot.lit { scale: 1.45; }
+@keyframes door-blink { 50% { opacity: .5; } }
+@keyframes door-ring { to { transform: scale(4); opacity: 0; } }
+.door-piece {
+  position: absolute;
+  width: 19%;
+  translate: -50% -50%;
+  text-align: center;
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(.15) rotate(-35deg);
+  transition: opacity .6s, transform 1s var(--ease);
+}
+.door-piece.in { opacity: 1; transform: none; }
+.door-piece img { width: 100%; height: auto; }
+.door-piece b { display: block; font: 400 1rem/1.25 var(--font-display); text-shadow: 0 0 6px #000, 0 0 6px #000; }
 .museum-door-text {
   position: relative;
   display: grid;
@@ -564,10 +601,17 @@ button { font: inherit; color: inherit; }
   padding: clamp(1.5rem, 4vw, 3rem);
 }
 .museum-door strong { font: 600 clamp(2rem, 4.5vw, 3.2rem)/1.1 var(--font-display); }
+@media (max-width: 1100px) {
+  .door-map { width: 56%; height: auto; }
+  .door-piece b { font-size: .8rem; }
+  .museum-door-text { max-width: 46%; padding-right: 0; }
+}
 @media (max-width: 640px) {
   .museum-door { min-height: 33rem; }
-  .museum-door img { right: auto; left: 0; top: 0; width: 100%; height: auto; transform: none; }
-  .museum-door:hover img { transform: none; }
+  .door-map { right: 0; top: 0; width: 100%; height: auto; transform: none; }
+  .door-piece { width: 20%; }
+  .door-piece b { font-size: .85rem; }
+  .museum-door-text { max-width: none; padding: calc(80% + 1rem) 1.5rem 1.5rem; }
 }
 
 /* ===== VIDEO LECTURES ===== */

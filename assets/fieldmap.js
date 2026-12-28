@@ -116,11 +116,24 @@
 
     el.innerHTML = '';
     const L = window.L;
-    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 });
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 15,
       attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
     }).addTo(map);
+
+    // Pakistan's outline, the same one the museum uses. Its points are in the museum
+    // map's pixels, so turn them back into latitude and longitude.
+    fetch('assets/museum/map.json').then(r => r.json()).then(m => {
+      const rings = m.border.split('Z').filter(Boolean).map(ring => ring.slice(1).split('L').map(pt => {
+        const [x, y] = pt.split(' ').map(Number);
+        return [Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + m.y0) / m.n))) * 180 / Math.PI, (x + m.x0) / m.n * 360 - 180];
+      }));
+      const line = (color, weight) => L.polygon(rings, { color, weight, fill: false, interactive: false }).addTo(map).bringToBack();
+      line('#8f2f18', 3); const under = line('#fff', 6);
+      bounds.extend(under.getBounds());                 // show the whole country, not only the pins
+      map.invalidateSize(); map.fitBounds(bounds, { padding: [12, 12] });
+    }).catch(() => { /* the map works without it */ });
 
     // Urdu article titles are written once, in the Articles section of index.html.
     const urduTitle = (href) => {
