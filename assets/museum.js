@@ -33,6 +33,8 @@ const areaOf = Object.fromEntries(data.areas.map((a) => [a.en, { ...a, ...projec
 const samples = data.samples;
 const byId = Object.fromEntries(samples.map((s) => [s.id, s]));
 const pic = (s, small, n = 0) => `${DIR}img/${s.photos[n].file}${small ? '-small' : ''}.webp`;
+// On the map and in the collection: the cut-out. 'Look closer' shows the real photo.
+const piece = (s, small) => (s.cut ? `src="${DIR}img/${s.photos[0].file}-cut${small ? '-small' : ''}.webp"` : `class="plain" src="${pic(s, small)}"`);
 const where = (s) => `${pick(areaOf[s.area])[0]}${lang === 'ur' ? '، ' : ', '}${pick(ageOf[s.age])[0]}`;
 const rulerAt = (s) => { const a = ageOf[s.age]; return a.i + clamp((a.from - s.ma) / (a.from - a.to), .04, .96); };
 
@@ -141,14 +143,14 @@ function room(change = {}, from) {
   $('ring').innerHTML = ring.map((s, k) => {
     const t = (180 + turn + k * 360 / ring.length) * Math.PI / 180, x = 50 + Math.cos(t) * 31, y = 50 + Math.sin(t) * (ring.length < 3 ? 0 : 27);
     lines.push([x, y]);
-    return `<button type="button" class="chip-piece" data-piece="${s.id}" style="left:${x}%;top:${y}%"><img src="${pic(s, true)}" alt="" width="480" height="480">${tag('strong', s.name)}</button>`;
+    return `<button type="button" class="chip-piece" data-piece="${s.id}" style="left:${x}%;top:${y}%"><img ${piece(s, true)} alt="" width="420" height="420">${tag('strong', s.name)}</button>`;
   }).join('');
   $('ring').scrollLeft = 0;
   $('threads').innerHTML = small ? '' : lines.map(([x, y]) => `<line x1="${mix(50, x, .36)}%" y1="${mix(50, y, .36)}%" x2="${x}%" y2="${y}%"/>`).join('');
 
   // One sample in front, with its story
   const k = group.indexOf(front), many = group.length > 1;
-  $('front').innerHTML = front ? `<button type="button" class="piece" data-open="${front.id}"><img src="${pic(front)}" alt="${esc(pick(front.name)[0])}"></button>
+  $('front').innerHTML = front ? `<button type="button" class="piece" data-open="${front.id}"><img ${piece(front)} alt="${esc(pick(front.name)[0])}"></button>
     <div class="words">${tag('h2', front.name)}${second(front)}<p class="where" lang="${lang}">${esc(where(front))}, ${front.ma} ${w('my')}</p>${tag('p', front.text)}<button type="button" class="link" data-open="${front.id}" lang="${lang}">${w('more')}</button>
     ${many ? `<p class="turn"><button type="button" data-step="-1" aria-label="${w('prev')}">←</button><span>${k + 1} / ${group.length}</span><button type="button" data-step="1" aria-label="${w('next')}">→</button></p>` : ''}</div>` : '';
 
@@ -169,10 +171,10 @@ function room(change = {}, from) {
     el.animate([{ transform: `translate(${spot.x - r.left - r.width / 2}px,${spot.y - r.top - r.height / 2}px) scale(.05) rotate(-40deg)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'none' }], { duration: 950, delay: wait + n * 80, easing: EASE, fill: 'backwards' });
   });
   $('threads').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: wait + 700, fill: 'backwards' });
-  const piece = $('front').querySelector('.piece'); if (!piece) return;
-  const r = piece.getBoundingClientRect(), o = from === 'spot' ? { left: spot.x, top: spot.y, width: r.width * .05, height: 0 } : from;
+  const lead = $('front').querySelector('.piece'); if (!lead) return;
+  const r = lead.getBoundingClientRect(), o = from === 'spot' ? { left: spot.x, top: spot.y, width: r.width * .05, height: 0 } : from;
   const start = from === 'step' ? { transform: 'scale(.86)', opacity: 0 } : { transform: `translate(${o.left + o.width / 2 - r.left - r.width / 2}px,${o.top + o.height / 2 - r.top - r.height / 2}px) scale(${o.width / r.width})`, opacity: from === 'spot' ? 0 : 1 };
-  piece.animate([start, { transform: 'none', opacity: 1 }], { duration: from === 'step' ? 420 : 900, delay: wait, easing: EASE, fill: 'backwards' });
+  lead.animate([start, { transform: 'none', opacity: 1 }], { duration: from === 'step' ? 420 : 900, delay: wait, easing: EASE, fill: 'backwards' });
   $('front').querySelector('.words').animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: wait + (from === 'step' ? 80 : 420), easing: 'ease-out', fill: 'backwards' });
 }
 const focus = (sel) => atlas.querySelector(sel)?.focus({ preventScroll: true });
@@ -215,7 +217,7 @@ function explore(change = {}, fan = true) {
   drawCells();
   $('count').textContent = list.length ? w('of')(list.length, samples.length) : w('none'); $('count').lang = lang;
   $('reset').hidden = !Object.values(want).some(Boolean);
-  $('cards').innerHTML = list.map((s) => `<li><button type="button" class="card" data-open="${s.id}" data-in="${esc(s.area)}"><span class="pic"><img src="${pic(s, true)}" alt="" width="480" height="480" loading="lazy"></span>${tag('strong', s.name)}<small lang="${lang}"><i style="--c:${ageOf[s.age].colour}"></i>${esc(where(s))}</small></button></li>`).join('');
+  $('cards').innerHTML = list.map((s) => `<li><button type="button" class="card" data-open="${s.id}" data-in="${esc(s.area)}"><span class="pic"><img ${piece(s, true)} alt="" width="420" height="420" loading="lazy"></span>${tag('strong', s.name)}<small lang="${lang}"><i style="--c:${ageOf[s.age].colour}"></i>${esc(where(s))}</small></button></li>`).join('');
   if (fan && !still.matches) fanOut();
 }
 
@@ -312,7 +314,8 @@ function speak() {
 
 /* ---------- Start ---------- */
 const stars = samples.filter((s) => s.star);
-$('hall-piece').src = pic((stars.length ? stars : samples)[(stars.length || samples.length) >> 1]);
+const guest = (stars.length ? stars : samples)[(stars.length || samples.length) >> 1];
+$('hall-piece').outerHTML = `<img class="hall-piece${guest.cut ? '' : ' plain'}" src="${guest.cut ? `${DIR}img/${guest.photos[0].file}-cut.webp` : pic(guest)}" alt="">`;
 $('proto').hidden = !samples.some((s) => s.placeholder);
 speak();
 if (location.hash.length === 5) show(location.hash.slice(1));

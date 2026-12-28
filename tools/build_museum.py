@@ -4,12 +4,20 @@
 
 The folder holds samples.xlsx and photos/ (S001-1.jpg, S001-2.jpg, S001-scale.jpg ...).
 Writes assets/museum/samples.json and web-sized photos in assets/museum/img/.
-Originals are never changed. Needs: pip install openpyxl pillow
+Everything happens on this computer; originals are never changed.
+
+The main photo also gets a cut-out with its background removed. Cut-outs are kept in
+cutouts/ next to photos/, with _check.png showing them all. To correct one, replace
+its PNG there; to show the plain photo instead, write its number (S001) on a line of
+cutouts/keep-original.txt.
+
+Needs openpyxl, pillow and onnxruntime, and the model file isnet-general-use.onnx in
+../museum-tools/ (from github.com/danielgatis/rembg/releases, tag v0.0.0).
 """
 import datetime, json, re, sys
 from pathlib import Path
 from openpyxl import load_workbook
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 sys.stdout.reconfigure(encoding='utf-8')
 if len(sys.argv) < 2:
@@ -20,6 +28,45 @@ IMG = OUT / 'img'
 PHOTO = re.compile(r'^(S\d{3})-(\d+|scale)\.(jpe?g|png|webp)$', re.I)
 TYPES = ('Rock', 'Mineral', 'Fossil')
 problems, notes = [], []
+CUTS = SRC / 'cutouts'
+MODEL = SRC.parent / 'museum-tools' / 'isnet-general-use.onnx'
+session = None
+
+
+def cut_out(im, sid):
+    """The photo with its background made transparent, trimmed to the sample."""
+    global session
+    import numpy as np
+    import onnxruntime as ort
+    session = session or ort.InferenceSession(str(MODEL), providers=['CPUExecutionProvider'])
+    a = np.asarray(im.resize((1024, 1024), Image.LANCZOS)).astype('float32')
+    a = (a / max(a.max(), 1) - .5).transpose(2, 0, 1)[None]
+    m = session.run(None, {session.get_inputs()[0].name: a})[0][0, 0]
+    m = np.clip(((m - m.min()) / max(m.max() - m.min(), 1e-6) - .35) / .4, 0, 1)
+    mask = Image.fromarray((m * 255).astype('uint8'))
+    # Gaps the outside can't reach are part of the stone, so fill them
+    solid = ImageOps.expand(mask.point(lambda v: 255 if v > 110 else 0), 1, 0)
+    ImageDraw.floodfill(solid, (0, 0), 128)
+    holes = solid.crop((1, 1, 1025, 1025)).point(lambda v: 255 if v == 0 else 0)
+    filled = np.asarray(holes).mean() / 255
+    area, edge = (m > .5).mean(), max((m[0] > .5).mean(), (m[-1] > .5).mean(), (m[:, 0] > .5).mean(), (m[:, -1] > .5).mean())
+    if filled > .01: notes.append(f'{sid}: gaps in the cut-out were filled in. Look at it in _check.png.')
+    if area < .04: problems.append(f'{sid}: hardly anything was found in the photo. Retake it closer, or add {sid} to keep-original.txt.')
+    if edge > .06: problems.append(f'{sid}: the sample touches the edge of the photo. Retake it with space all round.')
+    mask = ImageChops.lighter(mask, holes.filter(ImageFilter.MaxFilter(5))).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8))
+    out = im.convert('RGBA'); out.putalpha(mask.resize(im.size, Image.LANCZOS))
+    return out.crop(mask.resize(im.size).point(lambda v: 255 if v > 20 else 0).getbbox() or (0, 0) + im.size)
+
+
+def on_square(cut, side):
+    """Cut-out centred on a transparent square with a soft shadow."""
+    c = cut.copy(); c.thumbnail((round(side * .88), round(side * .88)), Image.LANCZOS)
+    if max(c.size) < side * .88:
+        k = side * .88 / max(c.size); c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS)
+    x, y = (side - c.width) // 2, (side - c.height) // 2
+    base = Image.new('RGBA', (side, side)); base.paste((0, 0, 0, 190), (x + side // 60, y + side // 32), c.split()[3])
+    base = base.filter(ImageFilter.GaussianBlur(side / 40)); base.alpha_composite(c, (x, y))
+    return base
 
 
 def rows(sheet):
@@ -96,6 +143,10 @@ for sid in photos.keys() - seen:
     problems.append(f'Photos for {sid} have no row in the workbook.')
 
 IMG.mkdir(parents=True, exist_ok=True)
+CUTS.mkdir(exist_ok=True)
+plain = CUTS / 'keep-original.txt'
+plain = set(plain.read_text(encoding='utf-8').upper().split()) if plain.exists() else set()
+sheet = []
 keep = set()
 for s in samples:
     order = sorted(photos[s['id']], key=lambda k: 10**6 if k == 'scale' else int(k))
@@ -107,9 +158,26 @@ for s in samples:
             c = im.copy(); c.thumbnail((side, side), Image.LANCZOS)
             c.save(IMG / f'{base}{suffix}.webp', quality=q, method=5); keep.add(f'{base}{suffix}.webp')
             if not suffix: size = c.size
+        if k == order[0]:
+            s['cut'] = s['id'] not in plain
+            if s['cut']:
+                png, src = CUTS / f'{base}.png', photos[s['id']][k]
+                if not png.exists() or png.stat().st_mtime < src.stat().st_mtime:
+                    big = im.copy(); big.thumbnail((1600, 1600), Image.LANCZOS); cut_out(big, s['id']).save(png)
+                cut = Image.open(png).convert('RGBA')
+                for suffix, side, q in (('-cut', 1000, 84), ('-cut-small', 420, 80)):
+                    on_square(cut, side).save(IMG / f'{base}{suffix}.webp', quality=q, method=5); keep.add(f'{base}{suffix}.webp')
+                sheet.append((s['id'], im.copy(), cut))
         s['photos'].append({'file': base, 'w': size[0], 'h': size[1], 'scale': k == 'scale'})
 for f in IMG.glob('S[0-9][0-9][0-9]-*.webp'):       # photos of samples since removed
     if f.name not in keep: f.unlink()
+
+if sheet:                                            # before and after, side by side
+    page = Image.new('RGB', (1500, 310 * -(-len(sheet) // 3)), (60, 60, 60)); d = ImageDraw.Draw(page)
+    for n, (sid, im, cut) in enumerate(sheet):
+        x, y = n % 3 * 500, n // 3 * 310
+        im.thumbnail((240, 280)); page.paste(im, (x, y + 20)); c = on_square(cut, 250); page.paste((38, 32, 25), (x + 245, y + 20, x + 495, y + 300)); page.paste(c, (x + 245, y + 35), c); d.text((x + 4, y + 4), sid, fill='white')
+    page.save(CUTS / '_check.png')
 
 samples.sort(key=lambda s: (-s['ma'], s['id']))       # oldest first
 used = {s['area'] for s in samples}

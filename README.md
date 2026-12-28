@@ -87,9 +87,14 @@ outside this repository.
    explains how. Set "Show on website?" to Yes.
 2. Put the photos in the `photos` folder next to it: `S001-1.jpg` (main),
    `S001-2.jpg`, `S001-3.jpg` (more views) and `S001-scale.jpg` (with a ruler).
-3. Run `python tools/build_museum.py "path/to/museum folder"` (needs
-   `pip install openpyxl pillow`). It lists anything missing or misspelt, makes
-   the web-sized photos and leaves the originals alone.
+3. Run `python tools/build_museum.py "path/to/museum folder"`. It lists anything
+   missing or misspelt, removes the background of each main photo, and makes the
+   web-sized images. Everything happens offline and the originals stay as they are;
+   the notes at the top of the script say what it needs.
+4. Look at `cutouts/_check.png` (before and after). The script explains how to
+   correct a cut-out or use the plain photo instead.
+
+The map and the collection show the cut-outs; "Look closer" shows the real photo.
 
 Each sample then appears by itself under its area on the map and its age on the
 timeline. New areas are added on the workbook's *Areas* sheet. The columns "Exact
