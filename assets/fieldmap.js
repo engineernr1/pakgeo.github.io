@@ -103,7 +103,16 @@
     return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  // Pakistan's outline, the same one the museum uses. Its points are in the museum
+  // map's pixels, so turn them back into latitude and longitude.
+  const getOutline = () => fetch('assets/museum/map.json').then(r => r.json()).then(m =>
+    m.border.split('Z').filter(Boolean).map(ring => ring.slice(1).split('L').map(pt => {
+      const [x, y] = pt.split(' ').map(Number);
+      return [Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + m.y0) / m.n))) * 180 / Math.PI, (x + m.x0) / m.n * 360 - 180];
+    }))).catch(() => null);                                // without it, the plain map still works
+
   async function init() {
+    const outline = getOutline();
     try {
       await Promise.all([
         load('link', { rel: 'stylesheet', href: LEAFLET_CSS, integrity: LEAFLET_CSS_SRI }),
@@ -114,13 +123,28 @@
       return;
     }
 
+    const rings = await outline;
     el.innerHTML = '';
     const L = window.L;
-    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.1, inertia: false, zoomControl: false });
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 15,
       attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
     }).addTo(map);
+
+    // Pakistan stays sharp; the land and sea around it fade out just past the outline.
+    if (rings) {
+      const world = [[-85, -360], [-85, 360], [85, 360], [85, -360]];
+      const cover = { renderer: L.svg({ padding: 1 }), interactive: false, stroke: false, fillOpacity: 1, className: 'fieldmap-cover' };
+      // Blur the cover, then keep only the outer half of the blur: nothing fades inside
+      el.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="fieldmap-fade" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="${Math.min(44, Math.max(16, el.clientWidth * .055))}"/>
+        <feComponentTransfer><feFuncA type="linear" slope="1.8" intercept="-.55"/></feComponentTransfer>
+        <feComposite in2="SourceAlpha" operator="in"/></filter></svg>`);
+      L.polygon([world, ...rings], cover).addTo(map);
+      L.polygon(rings, { color: '#b5543a', weight: 2.5, fill: false, interactive: false, className: 'fieldmap-line' }).addTo(map);
+    }
 
     // Urdu article titles are written once, in the Articles section of index.html.
     const urduTitle = (href) => {
@@ -146,10 +170,39 @@
         .addTo(map);
     });
 
-    const bounds = L.featureGroup(markers).getBounds();
-    map.fitBounds(bounds, { padding: [30, 30] });
-    // Re-measure once layout settles (the section fades in), then fit Pakistan again.
-    setTimeout(() => { map.invalidateSize(); map.fitBounds(bounds, { padding: [30, 30] }); }, 400);
+    // The starting position shows the whole country. Fully zoomed out, the map stays
+    // there; once zoomed in it can be dragged, and springs back if it leaves the country.
+    let home = null;
+    const bounds = rings ? L.latLngBounds(rings.flat()) : L.featureGroup(markers).getBounds();
+    const fit = () => {
+      home = null; map.invalidateSize(); map.setMinZoom(0);
+      map.fitBounds(bounds, { padding: rings ? Array(2).fill(Math.min(38, el.clientWidth * .05)) : [30, 30], animate: false });
+      map.setMinZoom(map.getZoom());
+      home = map.getCenter(); settle();
+    };
+    // After a drag, the middle of the view must still be on the country
+    const stayInside = () => {
+      if (!rings) return;
+      const c = map.getCenter();
+      const inside = rings.some(r => r.reduce((odd, [y, x], i) => {
+        const [y2, x2] = r[(i || r.length) - 1];
+        return (y > c.lat) !== (y2 > c.lat) && c.lng < (x2 - x) * (c.lat - y) / (y2 - y) + x ? !odd : odd;
+      }, false));
+      if (!inside) map.panTo(rings.flat().reduce((best, pt) => (c.distanceTo(pt) < c.distanceTo(best) ? pt : best)));
+    };
+    const settle = () => {
+      if (!home) return;
+      const out = map.getZoom() <= map.getMinZoom() + .01;
+      map.dragging[out ? 'disable' : 'enable']();
+      // A pop-up may nudge the map to fit; everything returns once it is closed
+      if (out && !el.querySelector('.leaflet-popup') && map.latLngToContainerPoint(home).distanceTo(map.getSize().divideBy(2)) > 2) map.panTo(home);
+    };
+    map.on('zoomend moveend', settle).on('popupclose', () => setTimeout(settle, 300))
+      .on('dragend', stayInside);
+    fit();
+    el.querySelector('.fieldmap-cover')?.setAttribute('filter', 'url(#fieldmap-fade)');   // drawn only once the map has a position
+    let width = el.clientWidth;                            // refit when the page layout settles or changes
+    new ResizeObserver(() => { if (el.clientWidth !== width) { width = el.clientWidth; fit(); } }).observe(el);
 
     // Scroll-wheel zoom only after the visitor clicks the map, so the page scrolls normally.
     map.once('click', () => map.scrollWheelZoom.enable());
