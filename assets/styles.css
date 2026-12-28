@@ -779,11 +779,13 @@ button { font: inherit; color: inherit; }
 .dot-paper { background: #b5543a; }
 .dot-article { background: #d49a3a; }
 .fieldmap {
-  height: clamp(340px, 55vh, 520px);
+  height: clamp(340px, 78vh, 640px);
   background: var(--paper-2);
   border-top: 1px solid var(--line);
   z-index: 0;
 }
+.fieldmap-cover { fill: var(--surface); }
+.fieldmap.leaflet-container { background: var(--sand); }
 .fieldmap-fallback { display: grid; place-items: center; height: 100%; color: var(--muted); padding: 1rem; text-align: center; }
 .fieldmap .leaflet-popup-content { font-family: var(--font-body); font-size: .9rem; line-height: 1.5; }
 .fieldmap .leaflet-popup-content ul { margin: .4rem 0 0; padding-left: 1.1rem; }
@@ -1144,6 +1146,7 @@ button { font: inherit; color: inherit; }
   .topic { padding: 1.1rem 1rem .5rem; }
   .paper { grid-template-columns: 1fr; gap: .25rem; }
   .fieldmap-head { padding: 1.25rem; }
+  .fieldmap { height: 92vw; }
   .topic-head { flex-direction: column; gap: 0; }
   .topic-ur { align-self: flex-end; }
   .article-ur { font-size: 1.1rem; }

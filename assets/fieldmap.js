@@ -103,7 +103,16 @@
     return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  // Pakistan's outline, the same one the museum uses. Its points are in the museum
+  // map's pixels, so turn them back into latitude and longitude.
+  const getOutline = () => fetch('assets/museum/map.json').then(r => r.json()).then(m =>
+    m.border.split('Z').filter(Boolean).map(ring => ring.slice(1).split('L').map(pt => {
+      const [x, y] = pt.split(' ').map(Number);
+      return [Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + m.y0) / m.n))) * 180 / Math.PI, (x + m.x0) / m.n * 360 - 180];
+    }))).catch(() => null);                                // without it, the plain map still works
+
   async function init() {
+    const outline = getOutline();
     try {
       await Promise.all([
         load('link', { rel: 'stylesheet', href: LEAFLET_CSS, integrity: LEAFLET_CSS_SRI }),
@@ -114,26 +123,22 @@
       return;
     }
 
+    const rings = await outline;
     el.innerHTML = '';
     const L = window.L;
-    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 });
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.1 });
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 15,
       attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
     }).addTo(map);
 
-    // Pakistan's outline, the same one the museum uses. Its points are in the museum
-    // map's pixels, so turn them back into latitude and longitude.
-    fetch('assets/museum/map.json').then(r => r.json()).then(m => {
-      const rings = m.border.split('Z').filter(Boolean).map(ring => ring.slice(1).split('L').map(pt => {
-        const [x, y] = pt.split(' ').map(Number);
-        return [Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + m.y0) / m.n))) * 180 / Math.PI, (x + m.x0) / m.n * 360 - 180];
-      }));
-      const line = (color, weight) => L.polygon(rings, { color, weight, fill: false, interactive: false }).addTo(map).bringToBack();
-      line('#8f2f18', 3); const under = line('#fff', 6);
-      bounds.extend(under.getBounds());                 // show the whole country, not only the pins
-      map.invalidateSize(); map.fitBounds(bounds, { padding: [12, 12] });
-    }).catch(() => { /* the map works without it */ });
+    // Everything outside Pakistan is covered, so only the country itself shows.
+    if (rings) {
+      const world = [[-85, -360], [-85, 360], [85, 360], [85, -360]];
+      const cover = { renderer: L.svg({ padding: 1 }), interactive: false, stroke: false, fillOpacity: 1, className: 'fieldmap-cover' };
+      L.polygon([world, ...rings], cover).addTo(map);
+      L.polygon(rings, { color: '#b5543a', weight: 2, fill: false, interactive: false }).addTo(map);
+    }
 
     // Urdu article titles are written once, in the Articles section of index.html.
     const urduTitle = (href) => {
@@ -159,10 +164,16 @@
         .addTo(map);
     });
 
-    const bounds = L.featureGroup(markers).getBounds();
-    map.fitBounds(bounds, { padding: [30, 30] });
-    // Re-measure once layout settles (the section fades in), then fit Pakistan again.
-    setTimeout(() => { map.invalidateSize(); map.fitBounds(bounds, { padding: [30, 30] }); }, 400);
+    // Fit the country to the frame; visitors can zoom in from there, but not out or away.
+    const bounds = rings ? L.latLngBounds(rings.flat()) : L.featureGroup(markers).getBounds();
+    const fit = () => {
+      map.invalidateSize(); map.setMinZoom(0);
+      map.fitBounds(bounds, { padding: rings ? [14, 14] : [30, 30], animate: false });
+      map.setMinZoom(map.getZoom()); map.setMaxBounds(bounds.pad(.15));
+    };
+    fit();
+    let width = el.clientWidth;                            // refit when the page layout settles or changes
+    new ResizeObserver(() => { if (el.clientWidth !== width) { width = el.clientWidth; fit(); } }).observe(el);
 
     // Scroll-wheel zoom only after the visitor clicks the map, so the page scrolls normally.
     map.once('click', () => map.scrollWheelZoom.enable());
