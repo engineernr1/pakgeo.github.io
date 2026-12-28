@@ -691,11 +691,12 @@ button { font: inherit; color: inherit; }
 }
 .fieldmap-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; }
 .fieldmap-head p { color: var(--muted); font-size: .95rem; margin-top: .25rem; max-width: 60ch; }
-.fieldmap-legend { list-style: none; padding: 0; display: flex; gap: 1.25rem; font-size: .88rem; color: var(--ink-2); }
+.fieldmap-legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .88rem; color: var(--ink-2); }
 .fieldmap-legend li { display: flex; align-items: center; gap: .45rem; }
 .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .dot-paper { background: #b5543a; }
 .dot-article { background: #d49a3a; }
+.dot-both { background: linear-gradient(90deg, #b5543a 50%, #d49a3a 50%); }
 .fieldmap {
   height: clamp(340px, 78vh, 640px);
   background: var(--paper-2);

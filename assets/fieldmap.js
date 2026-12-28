@@ -3,36 +3,37 @@
 // To add a place: copy an entry in PLACES. `works` link to a paper on this page
 // (#id from index.html) or to an Urdu article in the reader. Urdu article entries
 // have no label: their title is read from the article list on the page.
+// The pin's colour follows from its works: paper, Urdu article, or half and half.
 (() => {
   const PLACES = [
     {
-      name: 'Chichali Nala, Surghar Range', lat: 32.93, lng: 71.40, kind: 'paper',
+      name: 'Chichali Nala, Surghar Range', lat: 32.93, lng: 71.40,
       works: [{ label: 'Samana Suk Formation, Chichali Nala Section (2007)', href: '#chichali-2007' }],
     },
     {
-      name: 'Makarwal, Surghar Range', lat: 32.90, lng: 71.17, kind: 'paper',
+      name: 'Makarwal, Surghar Range', lat: 32.90, lng: 71.17,
       works: [{ label: 'Samana Suk Formation, Makarwal Section (2009)', href: '#makarwal-2009' }],
     },
     {
-      name: 'Sheikh Budin Hill, Marwat Range', lat: 32.30, lng: 70.81, kind: 'paper',
+      name: 'Sheikh Budin Hill, Marwat Range', lat: 32.30, lng: 70.81,
       works: [
         { label: 'Samana Suk microfacies and diagenesis (2009)', href: '#sheikh-budin-2009' },
         { label: 'Reservoir potential of the Samana Suk Formation (2008)', href: '#reservoir-2008' },
       ],
     },
     {
-      name: 'Karuli area, Central Salt Range', lat: 32.66, lng: 72.75, kind: 'paper',
+      name: 'Karuli area, Central Salt Range', lat: 32.66, lng: 72.75,
       works: [
         { label: 'Sakesar Limestone microfacies (2010)', href: '#sakesar-2010' },
         { label: 'Salt tectonics of the Karuli area (2010)', href: '#salt-tectonics-2010' },
       ],
     },
     {
-      name: 'District Khushab, Central Salt Range', lat: 32.52, lng: 72.20, kind: 'paper',
+      name: 'District Khushab, Central Salt Range', lat: 32.52, lng: 72.20,
       works: [{ label: 'Footprints of Middle Jurassic dinosaurs (2015)', href: '#dinosaur-tracks-2015' }],
     },
     {
-      name: 'Shahbaz Garh Syncline, Southern Kohat Plateau', lat: 33.05, lng: 71.05, kind: 'paper',
+      name: 'Shahbaz Garh Syncline, Southern Kohat Plateau', lat: 33.05, lng: 71.05,
       works: [
         { label: 'Nagri Formation paleocurrents (2010)', href: '#kohat-paleocurrent-2010' },
         { label: 'Paleocurrents along the Shahbaz Garh Syncline (2005)', href: '#shahbazgarh-paleocurrent-2005' },
@@ -40,7 +41,7 @@
       ],
     },
     {
-      name: 'Koga, Buner (nepheline syenite)', lat: 34.43, lng: 72.53, kind: 'paper',
+      name: 'Koga, Buner (nepheline syenite)', lat: 34.43, lng: 72.53,
       works: [
         { label: 'Industrial chemicals from Koga nepheline syenite (2012)', href: '#koga-chemicals-2012' },
         { label: 'Use of nepheline syenite from NWFP (1992)', href: '#nepheline-note-1992' },
@@ -49,14 +50,14 @@
       ],
     },
     {
-      name: 'Khidirzai Nala, District Zhob', lat: 31.33, lng: 69.68, kind: 'paper',
+      name: 'Khidirzai Nala, District Zhob', lat: 31.33, lng: 69.68,
       works: [
         { label: 'Loralai Formation sedimentology (2010)', href: '#loralai-2010' },
         { label: 'Loralai Formation microfacies (2012 abstract)', href: '#loralai-abstract-2012' },
       ],
     },
     {
-      name: 'Pishin Basin, near Muslim Bagh', lat: 30.85, lng: 68.0, kind: 'paper',
+      name: 'Pishin Basin, near Muslim Bagh', lat: 30.85, lng: 68.0,
       works: [
         { label: 'Multanai area petrography and biostratigraphy (2010)', href: '#multanai-2010' },
         { label: 'Nisai Formation microfacies and diagenesis (2008)', href: '#nisai-2008' },
@@ -64,18 +65,18 @@
       ],
     },
     {
-      name: 'Muzaffarabad, Azad Kashmir', lat: 34.37, lng: 73.47, kind: 'paper',
+      name: 'Muzaffarabad, Azad Kashmir', lat: 34.37, lng: 73.47,
       works: [
         { label: 'Muzaffarabad after the 2005 earthquake (2008)', href: '#muzaffarabad-2008' },
         { href: 'book1.html?pdf_type=urdu_article&file=kashmirosarhad.pdf', urdu: true },
       ],
     },
     {
-      name: 'Ziarat Valley, Balochistan', lat: 30.38, lng: 67.73, kind: 'article',
+      name: 'Ziarat Valley, Balochistan', lat: 30.38, lng: 67.73,
       works: [{ href: 'book1.html?pdf_type=urdu_article&file=ziarateq.pdf', urdu: true }],
     },
     {
-      name: 'Makran coast', lat: 25.27, lng: 63.48, kind: 'article',
+      name: 'Makran coast', lat: 25.27, lng: 63.48,
       works: [{ href: 'book1.html?pdf_type=urdu_article&file=paktsunami.pdf', urdu: true }],
     },
   ];
@@ -155,6 +156,13 @@
       return file;
     };
 
+    el.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><linearGradient id="fieldmap-both">
+      <stop offset=".5" stop-color="#b5543a"/><stop offset=".5" stop-color="#d49a3a"/></linearGradient></svg>`);
+    const pinColor = works => {
+      const urdu = works.filter(w => w.urdu).length;
+      return !urdu ? '#b5543a' : urdu === works.length ? '#d49a3a' : 'url(#fieldmap-both)';
+    };
+
     const markers = PLACES.map(p => {
       const items = p.works.map(w => (w.urdu ? { ...w, label: urduTitle(w.href) } : w)).map(w =>
         `<li><a href="${w.href}"${w.urdu ? ' class="urdu-link" lang="ur" dir="rtl"' : ''}>${escapeHtml(w.label)}</a></li>`).join('');
@@ -162,7 +170,7 @@
         radius: 9,
         weight: 2,
         color: '#fff',
-        fillColor: p.kind === 'paper' ? '#b5543a' : '#d49a3a',
+        fillColor: pinColor(p.works),
         fillOpacity: 0.95,
       })
         .bindTooltip(p.name)
